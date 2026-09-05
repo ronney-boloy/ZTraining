@@ -1,0 +1,254 @@
+
+ 
+:root {
+    --pretoPrincipal: #000;
+    --offWhite: rgb(255, 255, 242);
+    --redVibrante: #ff3333;
+    --redSangue: #e74c3c;
+    --redEscuro: #c0392b;
+    --cinzaCard: #111;
+    --cinzaBorda: #292929;
+    --Dourado: #D4AF37;
+    --AzulTech: #3B82F6;
+    --CinzaChumbo: #2B2B2B;
+    --Verdesucesso: #27AE60;
+    --LaranjaEnergia: #FF8C42;
+}
+ 
+body {
+    background-color: var(--pretoPrincipal);
+    font-family: 'Montserrat', sans-serif;
+}
+ 
+/* ================================================
+   WRAPPER
+   ================================================ */
+ 
+.dash-wrapper {
+    background-color: var(--CinzaChumbo);
+    min-height: calc(100vh - 80px);
+    padding: 60px 20px 90px;
+}
+ 
+.dash-container {
+    max-width: 1100px;
+}
+ 
+/* ================================================
+   CABEÇALHO DE BOAS-VINDAS
+   ================================================ */
+ 
+.dash-header {
+    margin-bottom: 45px;
+}
+ 
+.dash-header h1 {
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.2;
+    color: var(--offWhite);
+    margin: 0;
+}
+ 
+.dash-header h1 span {
+    color: var(--redVibrante);
+}
+ 
+.dash-header p {
+    margin-top: 10px;
+    color: #999;
+    font-size: 0.95rem;
+}
+ 
+/* ================================================
+   TREINO DE HOJE
+   (só deve renderizar quando o aluno já tiver
+   um treino montado para o dia)
+   ================================================ */
+ 
+.treino-hoje {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+ 
+    background-color: var(--cinzaCard);
+    border: 1px solid var(--cinzaBorda);
+    border-radius: 16px;
+    padding: 30px 34px;
+    margin-bottom: 45px;
+    overflow: hidden;
+}
+ 
+.treino-hoje::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--redVibrante);
+}
+ 
+.treino-hoje-icone {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+ 
+    border-radius: 14px;
+    background-color: rgba(255, 51, 51, 0.12);
+ 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+ 
+    color: var(--redVibrante);
+    font-size: 1.8rem;
+}
+ 
+.treino-hoje-info {
+    flex: 1;
+    min-width: 220px;
+}
+ 
+.treino-hoje-label {
+    display: block;
+    color: var(--redVibrante);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+ 
+.treino-hoje-info h2 {
+    color: var(--offWhite);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+ 
+.treino-hoje-meta {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+ 
+.treino-hoje-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #999;
+    font-size: 0.85rem;
+}
+ 
+.btn-treino-hoje {
+    background-color: var(--redVibrante);
+    color: var(--offWhite);
+    text-decoration: none;
+ 
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+ 
+    padding: 14px 28px;
+    border-radius: 10px;
+ 
+    box-shadow: 0 6px 15px rgba(255, 51, 51, 0.35);
+    transition: all 0.3s ease;
+}
+ 
+.btn-treino-hoje:hover {
+    background-color: var(--redSangue);
+    color: var(--offWhite);
+    transform: scale(1.03);
+}
+ 
+/* ================================================
+   GRID DAS 4 SEÇÕES PRINCIPAIS
+   ================================================ */
+ 
+.dash-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+ 
+    background-color: var(--cinzaCard);
+    border: 1px solid var(--cinzaBorda);
+    border-radius: 16px;
+    padding: 30px 26px;
+ 
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+ 
+.dash-card:hover {
+    border-color: var(--redVibrante);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 51, 51, 0.15);
+}
+ 
+.dash-card-icone {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+ 
+    background-color: #1c1c1c;
+    color: var(--redVibrante);
+ 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+ 
+    margin-bottom: 22px;
+    transition: all 0.3s ease;
+}
+ 
+.dash-card:hover .dash-card-icone {
+    background-color: var(--redVibrante);
+    color: var(--offWhite);
+}
+ 
+.dash-card h3 {
+    color: var(--offWhite);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+ 
+.dash-card p {
+    color: #999;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin: 0;
+}
+ 
+/* ================================================
+   RESPONSIVIDADE
+   ================================================ */
+ 
+@media (max-width: 768px) {
+    .dash-wrapper {
+        padding: 40px 16px 60px;
+    }
+ 
+    .treino-hoje {
+        padding: 24px;
+    }
+ 
+    .btn-treino-hoje {
+        width: 100%;
+        text-align: center;
+    }
+}
+ 
+@media (max-width: 480px) {
+    .treino-hoje {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+ 
+    .dash-card {
+        padding: 24px 20px;
+    }
+}

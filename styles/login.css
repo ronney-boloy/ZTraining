@@ -1,0 +1,243 @@
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* box = medida da borda é contata junto com a medida da altura e da largura*/
+}/* Esse asterisco serve para resetar a tela devido a cada navegador ter um "tamanho" diferente*/
+
+
+:root {
+  --pretoPrincipal: black;
+  --offWhite: rgb(255, 255, 242);
+  --redEscuro: #c0392b;
+  --redVibrante: #ff3333;
+  --redSangue: #e74c3c;
+  --Dourado: #D4AF37;
+  --AzulTech: #3B82F6;
+  --CinzaChumbo: #2B2B2B;
+  --Verdesucesso: #27AE60;
+  --LaranjaEnergia: #FF8C42;
+
+}
+
+body{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat';
+}
+
+header {
+  flex-shrink: 0;
+}
+
+.login-wrapper{
+   flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image:
+       
+        url("../images/fundo-academia.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 3rem 1rem;;
+}
+
+.seg-container{
+    width: 70%;
+    max-width: 1100px;
+    min-height: 60vh;
+    display: flex;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, .212);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.form-image{
+    width: 50%;
+    display: flex;
+    justify-content:center ;
+    align-items: center;
+    background-color: var(--CinzaChumbo);
+}
+
+.form-image img{
+    width: 100%;
+    max-width: 100%;
+}
+
+.formulario{
+    width: 50%;
+    display: flex;
+    justify-content:center ;
+    align-items: center;
+    flex-direction: column;
+    background-color: var(--offWhite);
+    padding: 3rem;
+}
+
+.formulario-dois{
+    width: 100%;
+    display: flex;
+    justify-content:center ;
+    align-items: center;
+    flex-direction: column;
+    background-color: var(--offWhite);
+    padding: 3rem;
+}
+
+.form-header{
+    margin-bottom: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.form-header h3{
+    color: var(--pretoPrincipal);
+    font-size: 1.3rem;
+}
+
+.login-button{
+    display: flex;
+    align-items: center;
+}
+
+.login-button button{
+    border: none;
+    background-color: var(--redVibrante);
+    padding: 0.4rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-button button:hover{
+    background-color: var(--redSangue);
+}
+
+.login-button button a{
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--offWhite);
+}
+
+.input-group{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 1rem 0;
+    width: 100%;
+}
+
+.input-box{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.1rem;
+    width: 100%;
+}
+
+.input-box input{
+   margin: 0.6rem 0;
+   padding: 0.8rem 1.2rem;
+   border: none;
+   border-radius: 10px;
+   box-shadow: 1px 1px 6px rgba(0, 0, 0, 0.15);
+   font-family: 'Montserrat';
+}
+
+.input-box input:focus{
+    outline: none;
+    box-shadow: 0 0 0 2px var(--redVibrante);
+}
+
+.input-box label{
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--pretoPrincipal);
+}
+
+.continue-button button{
+    width: 100%;
+    margin-top: 1.0rem;
+    border: none;
+    background-color: var(--redVibrante);
+    padding: 0.62rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--offWhite);
+}
+
+.continue-button button:hover{
+    background-color: var(--redSangue);
+}
+
+.continue-button button a{
+    text-decoration: none;
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--offWhite);
+}
+
+
+footer {
+  flex-shrink: 0;
+}
+
+/* ================================================
+   Responsividade
+   ================================================ */
+
+@media screen and (max-width:1330px) {
+    .form-image{
+        display: none;
+    }
+
+    .seg-container{
+        width: 50%;
+    }
+
+    .formulario{
+        width: 100%;
+    }
+}
+
+@media screen and (max-width:1064px) {
+    .seg-container{
+        width: 90%;
+        height: auto;
+    }
+
+   .input-group {
+    flex-direction: column;
+    overflow-y: scroll;
+    flex-wrap: nowrap;
+    max-height: 10rem;
+    padding-right: 5rem;
+    }
+}
+
+@media screen and (max-width:480px) {
+    .login-wrapper{
+        padding: 2rem 0.5rem;
+    }
+
+    .seg-container{
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .formulario{
+        padding: 2rem 1.5rem;
+    }
+}
+

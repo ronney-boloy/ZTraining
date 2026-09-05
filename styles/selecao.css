@@ -1,0 +1,310 @@
+:root {
+    --pretoPrincipal: #000;
+    --offWhite: rgb(255, 255, 242);
+    --redVibrante: #ff3333;
+    --redSangue: #e74c3c;
+    --cinzaCard: #111;
+    --cinzaBorda: #292929;
+    --Dourado: #D4AF37;
+    --AzulTech: #3B82F6;
+    --CinzaChumbo: #2B2B2B;
+    --Verdesucesso: #27AE60;
+    --LaranjaEnergia: #FF8C42;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--pretoPrincipal);
+    color: var(--offWhite);
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+/* =========================================
+   CONTAINER PRINCIPAL
+========================================= */
+
+.tipo-cadastro {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 70px 20px;
+}
+
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.tipo-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.mini-titulo {
+    color: var(--redVibrante);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.tipo-header h1 {
+    margin-top: 12px;
+
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.tipo-header h1 span {
+    color: var(--redVibrante);
+}
+
+.tipo-header p {
+    margin-top: 15px;
+
+    color: #999;
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.tipos-container {
+    width: 100%;
+    max-width: 850px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+/* Esconde o radio padrão */
+
+.tipo-card input {
+    display: none;
+}
+
+
+/* Card */
+
+.tipo-card {
+    cursor: pointer;
+}
+
+.card-conteudo {
+    position: relative;
+
+    min-height: 250px;
+
+    background: var(--cinzaCard);
+
+    border: 1px solid var(--cinzaBorda);
+    border-radius: 16px;
+
+    padding: 35px;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: 0.3s ease;
+}
+
+
+/* Hover */
+
+.tipo-card:hover .card-conteudo {
+    border-color: #555;
+    transform: translateY(-5px);
+}
+
+
+/* Card selecionado */
+
+.tipo-card input:checked + .card-conteudo {
+    border-color: var(--redVibrante);
+
+    box-shadow:
+        0 0 0 1px var(--redVibrante),
+        0 10px 35px rgba(255, 51, 51, 0.12);
+}
+
+
+/* =========================================
+   ÍCONE
+========================================= */
+
+.icone {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #1c1c1c;
+
+    color: var(--redVibrante);
+
+    font-size: 28px;
+
+    margin-bottom: 30px;
+
+    transition: 0.3s ease;
+}
+
+.tipo-card:hover .icone,
+.tipo-card input:checked + .card-conteudo .icone {
+    background: var(--redVibrante);
+    color: white;
+}
+
+
+/* =========================================
+   TEXTO
+========================================= */
+
+.card-texto h2 {
+    font-size: 1.35rem;
+    font-weight: 750;
+
+    margin-bottom: 10px;
+}
+
+.card-texto p {
+    color: #999;
+
+    font-size: 0.9rem;
+    line-height: 1.6;
+
+    max-width: 320px;
+}
+
+
+/* =========================================
+   CHECK
+========================================= */
+
+.radio-check {
+    position: absolute;
+
+    top: 25px;
+    right: 25px;
+
+    width: 25px;
+    height: 25px;
+
+    border: 1px solid #444;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: transparent;
+
+    transition: 0.3s ease;
+}
+
+.tipo-card input:checked + .card-conteudo .radio-check {
+    background: var(--redVibrante);
+    border-color: var(--redVibrante);
+
+    color: white;
+}
+
+.radio-check i {
+    font-size: 16px;
+}
+
+
+/* =========================================
+   BOTÃO
+========================================= */
+
+.avancar-container {
+    margin-top: 35px;
+
+    display: flex;
+    justify-content: center;
+}
+
+#btnAvancar {
+    border: none;
+
+    background: var(--redVibrante);
+    color: white;
+
+    padding: 14px 30px;
+
+    min-width: 170px;
+
+    border-radius: 8px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 750;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    transition: 0.3s ease;
+}
+
+#btnAvancar:hover:not(:disabled) {
+    background: var(--redSangue);
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(255, 51, 51, 0.25);
+}
+
+#btnAvancar:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .tipo-cadastro {
+        padding: 50px 20px;
+    }
+
+    .tipos-container {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+    }
+
+    .card-conteudo {
+        min-height: 210px;
+    }
+
+    .tipo-header {
+        margin-bottom: 30px;
+    }
+
+}

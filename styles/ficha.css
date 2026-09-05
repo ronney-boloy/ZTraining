@@ -1,0 +1,60 @@
+ :root {
+      --pretoPrincipal: black;
+      --offWhite: rgb(255, 255, 242);
+      --redEscuro: #c0392b;
+      --redVibrante: #ff3333;
+      --redSangue: #e74c3c;
+      --Dourado: #D4AF37;
+      --AzulTech: #3B82F6;
+      --CinzaChumbo: #2B2B2B;
+      --Verdesucesso: #27AE60;
+      --LaranjaEnergia: #FF8C42;
+    }
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--pretoPrincipal);
+}
+label{
+    color: var(--offWhite);
+    border-color: var(--redSangue)!important;
+}
+.container h3 {
+    color: var(--redSangue);
+}
+.mb-3 .form-text {
+    color: var(--offWhite)!important;
+}
+.btn-check + .btn  {
+    border-color: var(--redSangue);
+    color: var(--redSangue);
+}
+.btn-check + .btn:hover {
+    background-color: var(--redSangue);
+    color: var(--redSangue) !important;
+    border-color: var(--redSangue)!important;
+}
+.btn-check:checked + .btn {
+    background-color: var(--redSangue)!important;
+    color: var(--offWhite) !important;
+    border-color: var(--redSangue)!important;
+}
+ .btn-enviar-ficha {
+    background-color: var(--redSangue)!important;
+    color: var(--offWhite)!important;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+ }
+ .form-control:focus {
+    border-color: var(--redSangue)!important;
+    box-shadow: 0 0 0 0.15rem var(--redSangue)!important;
+ }
+ .form-select:focus {
+     border-color: var(--redSangue)!important;
+    box-shadow: 0 0 0 0.15rem var(--redSangue)!important;
+ }
+ 

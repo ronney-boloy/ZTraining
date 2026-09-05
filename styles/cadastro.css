@@ -1,0 +1,212 @@
+/* ================================================
+   CADASTRO — ZTraining
+   Reaproveita as variáveis de :root já definidas
+   em login.css / index.css (mesma paleta do site)
+   ================================================ */
+
+.formulario-cadastro {
+    padding: 5rem 3rem 2.6rem;
+    max-width: 580px; /* trava a largura pra ficar elegante em coluna única, evita esticar demais */
+    margin: 0 auto;
+    position: relative;
+}
+
+.formulario-cadastro::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    
+    width: 100%;
+    height: 4px;
+    background-color: var(--redVibrante);
+    border-radius: 2px;
+}
+
+/* -------- Cabeçalho -------- */
+
+.formulario-cadastro .form-header {
+    align-items: flex-start;
+    margin-bottom: 1.8rem;
+}
+
+.formulario-cadastro .titulo h1 {
+    color: var(--pretoPrincipal);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.formulario-cadastro .subtitulo {
+    color: rgba(0, 0, 0, 0.55);
+    font-size: 0.88rem;
+    margin-top: 0.4rem; /* leve aumento pra separar do título */
+}
+
+.formulario-cadastro .login-button button {
+    background-color: transparent;
+    border: 2px solid var(--redVibrante) !important;
+    color: var(--redVibrante);
+    font-family: 'Montserrat';
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 0.45rem 0.9rem;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.formulario-cadastro .login-button button:hover {
+    background-color: var(--redVibrante);
+    color: var(--offWhite);
+    transform: scale(1.04);
+}
+
+/* -------- Alerta de erro -------- */
+
+.alert-erro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    background-color: rgba(231, 76, 60, 0.1);
+    border-left: 4px solid var(--redSangue);
+    color: var(--redEscuro);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.alert-erro i {
+    font-size: 1.2rem;
+    color: var(--redSangue);
+    flex-shrink: 0;
+}
+
+/* -------- Grid dos 4 campos -------- */
+
+.formulario-cadastro .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 1rem 0 0.4rem;
+}
+
+.formulario-cadastro .input-box {
+    margin-bottom: 0; /* espaçamento agora vem do gap acima, fica uniforme */
+}
+
+.formulario-cadastro .input-box label {
+    display: block;
+    margin-bottom: 0.35rem; 
+    font-size: 1.0rem;
+}
+
+/* Wrapper com ícone dentro do input */
+
+.input-icon-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+    width: 100%;
+}
+
+.input-icon-wrap i {
+    position: absolute;
+    left: 14px;
+    font-size: 1.05rem;
+    color: rgba(0, 0, 0, 0.35);
+    transition: color 0.3s ease;
+    pointer-events: none;
+}
+
+.formulario-cadastro .input-box input {
+    width: 100%;
+    margin: 0;
+    padding: 0.85rem 1rem 0.85rem 2.6rem;
+    border: 1.5px solid rgba(0, 0, 0, 0.06); /* borda sutil sempre visível, não só no focus */
+    border-radius: 10px;
+    background-color: var(--offWhite);
+    box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.08); /* sombra um pouco mais leve, mais elegante */
+    font-family: 'Montserrat';
+    font-size: 0.92rem;
+    transition: all 0.3s ease;
+}
+
+.formulario-cadastro .input-box input::placeholder {
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.formulario-cadastro .input-box input:focus {
+    outline: none;
+    border-color: var(--redVibrante);
+    box-shadow: 0 0 0 3px rgba(255, 51, 51, 0.15);
+}
+
+.input-icon-wrap:focus-within i {
+    color: var(--redVibrante);
+}
+
+/* -------- Botão de enviar -------- */
+
+.formulario-cadastro .continue-button {
+    margin-top: 1.6rem;
+}
+
+.formulario-cadastro .continue-button button {
+    width: 100%;
+    border: none;
+    background-color: var(--redVibrante);
+    color: var(--offWhite);
+    font-family: 'Montserrat';
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: .3px;
+    padding: 0.85rem;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 51, 51, 0.35);
+    transition: all 0.3s ease;
+    animation: pulseCadastro 2.5s infinite;
+}
+
+.formulario-cadastro .continue-button button:hover {
+    background-color: var(--redSangue);
+    transform: scale(1.02);
+    box-shadow: 0 8px 18px rgba(231, 76, 60, 0.45);
+}
+
+.formulario-cadastro .continue-button button:active {
+    transform: scale(0.97);
+}
+
+@keyframes pulseCadastro {
+    0%   { box-shadow: 0 6px 15px rgba(255, 51, 51, 0.35); }
+    50%  { box-shadow: 0 6px 22px rgba(255, 51, 51, 0.55); }
+    100% { box-shadow: 0 6px 15px rgba(255, 51, 51, 0.35); }
+}
+
+/* ================================================
+   Responsividade
+   ================================================ */
+
+@media screen and (max-width: 640px) {
+    .formulario-cadastro {
+        padding: 2.2rem 1.6rem;
+    }
+
+    .formulario-cadastro::before {
+        left: 1.6rem;
+    }
+
+    .formulario-cadastro .form-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .formulario-cadastro .input-group {
+        grid-template-columns: 1fr;
+    }
+}
