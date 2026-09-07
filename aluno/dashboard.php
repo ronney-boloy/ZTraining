@@ -1,10 +1,10 @@
  <?php
-  require '../_inc/config.php';
-  require '../_conn/conect.php';
+  require_once __DIR__ . '/../_inc/config.php';
+  require_once __DIR__ . '/../_conn/conect.php';
 
 // Verifica se o usuário está logado
 if (!isset($_SESSION['usuario'])) {
-    header("Location: ../login.php");
+    header('Location: ' . BASE_URL . 'login.php');
     exit;
 }
  
