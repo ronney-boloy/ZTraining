@@ -1,7 +1,9 @@
 <?php
 
 include_once __DIR__ . '/../_inc/config.php';
+include_once __DIR__ . '/../_inc/base.php';
 include_once __DIR__ . '/../_conn/conect.php';
+
 
 $queryFicha = $conn->prepare("SELECT idFicha FROM tblFicha WHERE idAluno =?");
 $queryFicha -> execute(['idAluno']);

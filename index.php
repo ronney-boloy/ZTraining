@@ -1,10 +1,7 @@
- <?php 
- 
+<?php
 
-
-require '_inc/config.php'; 
+include_once __DIR__ .'/../_inc/base.php';
 ?>
-
 
 <!DOCTYPE html>
 <html lang="pt-br">

@@ -1,9 +1,6 @@
 <?php
-
-
-
 require_once __DIR__ . '/_conn/conect.php';
-require '_inc/config.php';
+require_once __DIR__ . '/_inc/config.php';
 //Capturando as mensagens de erro de headerLocation do validarCadastro
 
 $mensagensErro = [

@@ -2,7 +2,7 @@
 
 require_once __DIR__.'/../_conn/conect.php';
 require_once __DIR__ . '/../_inc/config.php';
-
+require_once __DIR__ . '/../_inc/base.php';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
       

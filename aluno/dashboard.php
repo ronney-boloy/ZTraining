@@ -1,10 +1,11 @@
  <?php
   require_once __DIR__ . '/../_inc/config.php';
   require_once __DIR__ . '/../_conn/conect.php';
+  require_once __DIR__ . '/../_inc/base.php';
 
 // Verifica se o usuário está logado
 if (!isset($_SESSION['usuario'])) {
-    header('Location: ' . BASE_URL . 'login.php');
+    header('Location: ' . BASE_URL . '/login.php');
     exit;
 }
  
@@ -18,8 +19,7 @@ $usuario = $_SESSION['usuario'];
     A seção "Treino de Hoje" só deve aparecer quando essa verificação for true.
 */
 $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com treino já montado"
-
-  ?>
+?>
  <!DOCTYPE html>
  <html lang="pt-br">
 
