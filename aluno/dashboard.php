@@ -77,9 +77,14 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
             <?php endif; ?>
  
             <!-- ------------SEÇÕES PRINCIPAIS------------ -->
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
- 
-                <!----MONTAR TREINO---->
+          <!---1° Seção de cards com links para as principais funcionalidades do dashboard--->
+             <div class="dash-header-secao1">
+                <h2>  <i class="ti ti-minus"></i>  Monte e verifique os seus treinos já realizados  <i class="ti ti-minus"></i> </h2>
+                <p>Começe montando o seu treino e logo em seguida poderá acompanhar o seu histórico após a conclusão de um treino!</p>
+            </div>
+
+        <div class="container-cards">
+              <!----MONTAR TREINO---->
                 <div class="col">
                     <a href="montarTreino.php" class="dash-card">
                         <div class="dash-card-icone">
@@ -87,22 +92,28 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
                         </div>
                         <h3>Montar Treino</h3>
                         <p>Gere um treino novo com base no seu objetivo, nível e disponibilidade.</p>
-                    </a>
+                     </a>
                 </div>
- 
-
-                   <!----TREINOS REALIZADOS---->
+                <!----TREINOS REALIZADOS---->
                 <div class="col">
                     <a href="historico.php" class="dash-card">
                         <div class="dash-card-icone">
                             <i class="ti ti-history"></i>
                         </div>
                         <h3>Treinos Realizados</h3>
-                        <p>Veja o histórico completo dos treinos que você já concluiu.</p>
+                        <p>Veja o histórico completo dos treinos em que você já concluiu.</p>
                     </a>
                 </div>
- 
-                <!----EDITAR MEUS TREINOS---->
+            </div>
+
+     <!---2° Seção de cards com links para as principais funcionalidades do dashboard--->
+     <div class="dash-header-secao1">
+          <h2>  <i class="ti ti-minus"></i>  Edite a sua ficha técnica e os seus treinos  <i class="ti ti-minus"></i> </h2>
+            <p>Atualize suas informações e ajuste seus treinos conforme necessário.</p>
+       </div>
+
+            <div class="container-cards">
+                   <!----EDITAR MEUS TREINOS---->
                 <div class="col">
                     <a href="editarTreinos.php" class="dash-card">
                         <div class="dash-card-icone">
@@ -113,7 +124,6 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
                     </a>
                 </div>
  
-        
                 <!----EDITAR FICHA TÉCNICA---->
                 <div class="col">
                     <a href="ficha.php" class="dash-card">
@@ -124,11 +134,47 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
                         <p>Atualize peso, altura, objetivo, nível e limitações físicas.</p>
                     </a>
                 </div>
- 
             </div>
- 
-        </div>
+
+          <!---3° Seção mostrando o progresso caso o aluno já tenha realizado treinos--->  
+          
+    <div class="dash-header-progresso">
+         <h1> <i class="ti-arrow-left"> </i> Acompanhe o seu <span> progresso</span> <i class="ti-arrow-left"> </i> </h1>
+         <p>Veja os seus dados</p>
     </div>
+           
+   <div class="container my-5">
+     <div class="row g-4 align-items-center">
+
+       <div class="col-12 col-md-6">
+         <div id="carouselExample" class="carousel slide">
+           <div class="carousel-inner">
+             <div class="carousel-item active">
+               <img src="../images/banner-3.jpg" class="d-block w-100" alt="...">
+             </div>
+             <div class="carousel-item">
+               <img src="../images/banner-4.jpg" class="d-block w-100" alt="...">
+             </div>
+             <div class="carousel-item">
+               <img src="../images/Banner.png" class="d-block w-100" alt="...">
+             </div>
+           </div>
+           <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+             <span class="visually-hidden">Previous</span>
+           </button>
+           <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+             <span class="carousel-control-next-icon" aria-hidden="true"></span>
+             <span class="visually-hidden">Next</span>
+           </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+ </div>
  
     <!-- -------------------------------------footer----------------------------------------- -->
  

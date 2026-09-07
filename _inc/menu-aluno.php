@@ -11,6 +11,29 @@ $usuario = $_SESSION['usuario'] ?? null;
 
 ?>
 
+<style>
+  p {
+    color: var(--offWhite);
+    font-size: 1.0rem;
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+  }
+
+  p.aluno{
+    color: var(--redVibrante);
+    font-size: 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    transform: translateX(-19px);
+  }
+
+  @media (max-width: 768px) {
+    p.aluno {
+        justify-content: center;
+        
+    }
+  }
+</style>
 
   <?php if(isset($idFicha)): ?>
 
@@ -23,25 +46,30 @@ $usuario = $_SESSION['usuario'] ?? null;
                 <a href="<?=BASE_URL?>/index.php">Z - <span>  Training</span></a>
             </div>
 
-            <ul class="nav-links" id="navLinks">
+        <ul class="nav-links" id="navLinks">
                 <li><a href="<?=BASE_URL?>/aluno/dashboard.php" class="active">Início</a></li>
                 <li><a href="<?=BASE_URL?>/aluno/perfil.php">Perfil</a></li>
-                <li><a href="<?=BASE_URL?>/aluno/montartreino.php">Meus Treinos</a></li>
-            </ul>
 
-          
-             <div class="nav-cta">
-                <a href="<?=BASE_URL?>/" class="btn-login">Olá <?=htmlspecialchars($usuario['nome']) ?></a>
+                <div class="nav-cta-aluno" id="navcta">
+                <p> <?=htmlspecialchars($usuario['nome']) ?> | </p>
+                <br>
+                <p class= "aluno"> 
+                    Aluno(a) 
+                </p>
+
                 <a href="<?=BASE_URL?>/index.php" class="btn-comecar-nav">Sair</a>
             </div>
+         </ul>
 
+          
+       
+             
+       
              <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
                 <i class="ti ti-menu-2"></i>
             </button>
 
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
-                <i class="ti ti-menu-2"></i>
-            </button>
+           
 
             <?php endif; ?>
         </div>
