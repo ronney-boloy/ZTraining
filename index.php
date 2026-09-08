@@ -1,6 +1,5 @@
 <?php
-
-include_once __DIR__ .'/../_inc/base.php';
+include_once '_inc/base.php';
 ?>
 
 <!DOCTYPE html>

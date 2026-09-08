@@ -45,113 +45,126 @@ $lesoes = $lesoesQuery->fetchAll(PDO:: FETCH_ASSOC);
  
 
 
-    <!------FICHA TECNICA---->
+    <header>
+        <div class="ZT">
+            <p> <?= htmlspecialchars($usuario['nome']) ?> </p>
+        </div>
+    </header>
 
-    <div class="container">
-        <form class="row g-3" action="<?= BASE_URL?>/back-end/validarFicha.php" method="POST">
-            <div class ="fichaTitle">
-          <h3 class="title-receive"> Olá <strong><?= htmlspecialchars($usuario['nome']) ?></strong> Seja muito bem vindo!</h3>
-      </div>
+    <main class="ficha-wrapper">
+        <div class="ficha-container">
+            
+            <div class="ficha-header">
+                <span class="mini-titulo">AVALIAÇÃO INICIAL</span>
+                <h1>Preencha a sua <span>Ficha Técnica</span></h1>
+                <p>Olá! Seja muito bem-vindo. Preencha os campos abaixo com os seus dados para começar a utilizar o sistema.<br> Os seus dados estarão seguros e protegidos</p>
+            </div>
 
-       <!-----PESO---->
-  <div class="col-md-6">
-    <label for="inputEmail4" class="form-label">Peso Atual(kg)</label>
-    <input type="number" name="peso" class="form-control" id="inputEmail4" placeholder=" min: 20kg e max: 300kg" min= "20" max= "300" step="0.1">
-  </div>
+            <form action="<?= BASE_URL ?>back-end/validarFicha.php" method="POST" class="ficha-form-card">
+                
+                <!-- Peso e Altura -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="peso">Peso Atual (kg)</label>
+                        <input type="number" step="0.1" name="peso" id="peso" class="form-control" placeholder="Ex: 75.5" min="0" max="300" required>
+                    </div>
 
-    <!------ALTURA---->
-  <div class="col-md-6">
-    <label for="inputPassword4" class="form-label">Altura(cm)</label>
-    <input type="number" name="altura" class="form-control" id="inputPassword4" placeholder="min: 100 e max 220" min="100" max="220" step="1">
-  </div>
+                    <div class="form-group">
+                        <label for="altura">Altura (cm)</label>
+                        <input type="number" name="altura" id="altura" class="form-control" placeholder="Ex: 175" min="100" max="220" required>
+                    </div>
+                </div>
 
-   <!------OBJETIVO---->
-  <div class="col-12">
-    <label for="inputAddress" class="form-label">Objetivo Principal</label>
-    <select class="form-select" name="objetivo" id="selectPadrao" aria-label="Exemplo de select padrão">
-    <option selected>Selecione o seu objetivo</option>
-    <option value="Hipertrofria">Hipertrofria</option>
-    <option value="Força">Força</option>
-    <option value="Resistência">Resistência</option>
-    <option value="Emagrecimento">Emagrecimento</option>
-    </select>
-</div>
+                <!-- Objetivo e Nível -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="objetivo">Objetivo Principal</label>
+                        <select name="objetivo" id="objetivo" class="form-select" required>
+                            <option value="" disabled selected>Selecione o seu objetivo</option>
+                            <option value="Hipertrofia">Hipertrofia</option>
+                            <option value="Força">Força</option>
+                            <option value="Resistência">Resistência</option>
+                            <option value="Emagrecimento">Emagrecimento</option>
+                        </select>
+                    </div>
 
- <!------NIVEL---->
-<div class="col-12">
-    <label for="inputAddress" class="form-label">Nivel de experiência</label>
-    <select class="form-select" name="nivel" id="selectPadrao" aria-label="Exemplo de select padrão">
-    <option selected>Selecione o seu nivel</option>
-    <option value="Iniciante">Iniciante</option>
-    <option value="Intermediario">Intermediario</option>
-    <option value="Avançado">Avançado</option>
-    </select>
-</div>
+                    <div class="form-group">
+                        <label for="nivel">Nível de Experiência</label>
+                        <select name="nivel" id="nivel" class="form-select" required>
+                            <option value="" disabled selected>Selecione o seu nível</option>
+                            <option value="Iniciante">Iniciante</option>
+                            <option value="Intermediário">Intermediário</option>
+                            <option value="Avançado">Avançado</option>
+                        </select>
+                    </div>
+                </div>
 
+                <!-- Dias da Semana -->
+                <div class="form-group">
+                    <label>Dias da Semana Disponíveis</label>
+                    <div class="dias-semana-grid">
+                        <input type="checkbox" name="dias[]" value="Seg" id="dia-seg" class="btn-check">
+                        <label for="dia-seg" class="btn-dia">Seg</label>
 
- <!------DIAS DA SEMANA---->
- <label class="form-label d-block fw-bold">Dias da semana:</label>
-<div class="d-flex gap-1 flex-wrap" role="group" aria-label="Dias específicos">
-  <input type="checkbox" class="btn-check" name="dias[]" id="seg" value="Seg" autocomplete="off">
-  <label class="btn btn-outline-primary flex-fill" for="seg">Seg</label>
+                        <input type="checkbox" name="dias[]" value="Ter" id="dia-ter" class="btn-check">
+                        <label for="dia-ter" class="btn-dia">Ter</label>
 
-  <input type="checkbox" class="btn-check" name="dias[]" id="ter" value="Ter" autocomplete="off">
-  <label class="btn btn-outline-primary flex-fill" for="ter">Ter</label>
+                        <input type="checkbox" name="dias[]" value="Qua" id="dia-qua" class="btn-check">
+                        <label for="dia-qua" class="btn-dia">Qua</label>
 
-  <input type="checkbox" class="btn-check" name="dias[]" id="qua" value="Qua" autocomplete="off">
-  <label class="btn btn-outline-primary flex-fill" for="qua">Qua</label>
+                        <input type="checkbox" name="dias[]" value="Qui" id="dia-qui" class="btn-check">
+                        <label for="dia-qui" class="btn-dia">Qui</label>
 
-  <input type="checkbox" class="btn-check" name="dias[]" id="qui" value="Qui" autocomplete="off">
-  <label class="btn btn-outline-primary flex-fill" for="qui">Qui</label>
+                        <input type="checkbox" name="dias[]" value="Sex" id="dia-sex" class="btn-check">
+                        <label for="dia-sex" class="btn-dia">Sex</label>
 
-  <input type="checkbox" class="btn-check" name="dias[]" id="sex" value="Sex" autocomplete="off">
-  <label class="btn btn-outline-primary flex-fill" for="sex">Sex</label>
+                        <input type="checkbox" name="dias[]" value="Sáb" id="dia-sab" class="btn-check">
+                        <label for="dia-sab" class="btn-dia">Sáb</label>
 
-  <input type="checkbox" class="btn-check" name="dias[]" id="sab" value="Sáb" autocomplete="off">
-  <label class="btn btn-outline-primary flex-fill" for="sab">Sáb</label>
+                        <input type="checkbox" name="dias[]" value="Dom" id="dia-dom" class="btn-check">
+                        <label for="dia-dom" class="btn-dia">Dom</label>
+                    </div>
+                </div>
 
-  <input type="checkbox" class="btn-check" name="dias[]" id="dom" value="Dom" autocomplete="off">
-  <label class="btn btn-outline-primary flex-fill" for="dom">Dom</label>
-</div>
+                <!-- Duração do Treino -->
+                <div class="form-group">
+                    <label for="duracao">Duração do Treino por Dia</label>
+                    <select name="duracao" id="duracao" class="form-select" required>
+                        <option value="" disabled selected>Selecione o tempo...</option>
+                        <option value="30">30 minutos</option>
+                        <option value="45">45 minutos</option>
+                        <option value="60">1 hora</option>
+                        <option value="90">1h 30min</option>
+                        <option value="120">2h</option>
+                        <option value="150">2h 30min ou mais</option>
+                    </select>
+                </div>
 
+                <!-- Lesões / Limitações -->
+                <div class="form-group">
+                    <label for="lesoes">Lesões ou Limitações (se houver)</label>
+                    <div class="select-lesoes-wrapper">
+                        <select name="lesoes[]" id="lesoes" class="form-select form-select-lesoes" multiple>
+                            <?php foreach ($lesoes as $lesao): ?>
+                                <option value="<?= htmlspecialchars($lesao['idLesao']) ?>">
+                                    <?= htmlspecialchars($lesao['lesNome']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <small class="form-text">Mantenha pressionado a tecla Ctrl (Windows) ou Command (Mac) para selecionar mais de uma opção, ou clique para alternar.</small>
+                </div>
 
- <!------DURAÇÃO DO TREINO---->
-<div class="mb-3">
-  <label for="duracaoTreino" class="form-label fw-bold">Duração do treino por dia:</label>
-  <select class="form-select" id="duracaoTreino" name="tmp_treino">
-    <option value="" disabled selected>Selecione o tempo...</option>
-    <option value="30">30 minutos</option>
-    <option value="45">45 minutos</option>
-    <option value="60">1 hora</option>
-    <option value="90">1h 30min </option>
-    <option value="120">2h</option>
-    <option value="150+">2h 30min ou mais</option>
-  </select>
-</div>
+                <!-- Botão de Envio -->
+                <div class="form-action">
+                    <button type="submit" class="btn-enviar-ficha">
+                        Enviar Minha Ficha Técnica <i class="ti ti-arrow-right"></i>
+                    </button>
+                </div>
 
- <!------LESOES---->
-<div class="mb-3">
-  <label class="form-label d-block fw-bold">Selecione as lesões ou limitações (se houver):</label>
-    <div class="mb-3">
-  <label for="lesoes" class="form-label fw-bold">Lesões / Limitações:</label>
-  <select class="form-select" id="lesoes" name="lesoes[]" multiple aria-label="Selecione as lesões">
-     <?php foreach ($lesoes as $lesao): ?>
-      <option value="<?= ($lesao['idLesao']) ?>">
-        <?= htmlspecialchars($lesao['lesNome']) ?>
-      </option>
-    <?php endforeach; ?>
-  </select>
-  <div class="form-text">Clique em uma opção para marcar e desmarcar.</div>
-</div>
-
- <!------ENVIAR---->
-  <div class="col-12">
-    <button type="submit" class="btn btn-enviar-ficha" >Enviar minha ficha técnica</button > 
-  </div>
-</div>
-
-</form>
-    </div>
+            </form>
+        </div>
+    </main>
     
 
     <!-- -------------------------------------footer----------------------------------------- -->

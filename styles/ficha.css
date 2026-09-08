@@ -1,60 +1,296 @@
- :root {
-      --pretoPrincipal: black;
-      --offWhite: rgb(255, 255, 242);
-      --redEscuro: #c0392b;
-      --redVibrante: #ff3333;
-      --redSangue: #e74c3c;
-      --Dourado: #D4AF37;
-      --AzulTech: #3B82F6;
-      --CinzaChumbo: #2B2B2B;
-      --Verdesucesso: #27AE60;
-      --LaranjaEnergia: #FF8C42;
-    }
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
+:root {
+    --pretoPrincipal: #000;
+    --offWhite: rgb(255, 255, 242);
+    --redVibrante: #ff3333;
+    --redSangue: #e74c3c;
+    --redEscuro: #c0392b;
+    --cinzaCard: #111;
+    --cinzaBorda: #292929;
+    --CinzaChumbo: #2B2B2B;
+    --cinzaInput: #1c1c1c;
+   --Dourado: #D4AF37;
+  --AzulTech: #3B82F6;
+  --Verdesucesso: #27AE60;
+  --LaranjaEnergia: #FF8C42;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
     background-color: var(--pretoPrincipal);
-}
-label{
     color: var(--offWhite);
-    border-color: var(--redSangue)!important;
+    font-family: 'Montserrat', sans-serif;
 }
-.container h3 {
-    color: var(--redSangue);
+
+/* Header Padrão */
+header {
+    height: 80px;
+    width: 100%;
+    background-color: var(--pretoPrincipal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid var(--cinzaBorda);
 }
-.mb-3 .form-text {
+
+.ZT {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--offWhite);
+}
+
+.ZT a {
+    color: var(--offWhite);
+    text-decoration: none;
+}
+
+.ZT a span {
+    color: var(--redVibrante);
+}
+
+/* ================================================
+   CONTAINER DA FICHA
+   ================================================ */
+.ficha-wrapper {
+    background-color: var(--CinzaChumbo);
+    min-height: calc(100vh - 80px);
+    padding: 60px 20px 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ficha-container {
+    width: 100%;
+    max-width: 750px;
+}
+
+/* Cabeçalho do Formulário */
+.ficha-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.ficha-header .mini-titulo {
+    color: var(--redVibrante);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.ficha-header h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    margin-top: 8px;
+    line-height: 1.2;
+    color: var(--offWhite);
+}
+
+.ficha-header h1 span {
+    color: var(--redVibrante);
+}
+
+.ficha-header p {
+    margin-top: 10px;
+    color: #999;
+    font-size: 0.95rem;
+}
+
+/* Card Principal do Formulário */
+.ficha-form-card {
+    background-color: var(--cinzaCard)!important;
+    border: 1px solid var(--cinzaBorda)!important;
+    border-radius: 16px!important;
+    padding: 40px!important;
+    box-shadow: 4px 3px 10px var(--redSangue)!important;
+}
+
+/* ================================================
+   CAMPOS DO FORMULÁRIO (INPUTS, SELECTS, LABELS)
+   ================================================ */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 25px!important;
+    display: flex!important;
+    flex-direction: column!important;
+}
+
+.form-group label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--offWhite);
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+}
+
+/* Estilização Geral dos Entradas */
+.form-control,
+.form-select {
+    width: 100%;
+    padding: 14px 16px!important;
+    background-color: var(--cinzaInput)!important;
+    border: 1px solid var(--cinzaBorda)!important;
+    border-radius: 8px!important;
+    color: var(--offWhite)!important;
+    font-family: 'Montserrat', sans-serif!important;
+    font-size: 0.95rem!important;
+    outline: none!important;
+    transition: all 0.3s ease!important;
+}
+
+.form-control::placeholder {
+    color: #666!important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--redVibrante)!important;
+    box-shadow: 0 0 0 2px rgba(255, 51, 51, 0.25)!important;
+}
+
+/* Customização de Select Single */
+.form-select option {
+    background-color: var(--cinzaCard)!important;
     color: var(--offWhite)!important;
 }
-.btn-check + .btn  {
-    border-color: var(--redSangue);
-    color: var(--redSangue);
+
+/* ================================================
+   DIAS DA SEMANA */
+
+.dias-semana-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
 }
-.btn-check + .btn:hover {
-    background-color: var(--redSangue);
-    color: var(--redSangue) !important;
-    border-color: var(--redSangue)!important;
+
+.btn-check {
+    display: none;
 }
-.btn-check:checked + .btn {
-    background-color: var(--redSangue)!important;
-    color: var(--offWhite) !important;
-    border-color: var(--redSangue)!important;
-}
- .btn-enviar-ficha {
-    background-color: var(--redSangue)!important;
-    color: var(--offWhite)!important;
-    border: none;
-    padding: 10px 20px;
-    font-size: 16px;
+
+.btn-dia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0;
+    background-color: var(--cinzaInput);
+    border: 1px solid var(--cinzaBorda);
+    border-radius: 8px;
+    color: #999;
+    font-weight: 700;
+    font-size: 0.85rem;
     cursor: pointer;
-    transition: background-color 0.3s ease;
- }
- .form-control:focus {
-    border-color: var(--redSangue)!important;
-    box-shadow: 0 0 0 0.15rem var(--redSangue)!important;
- }
- .form-select:focus {
-     border-color: var(--redSangue)!important;
-    box-shadow: 0 0 0 0.15rem var(--redSangue)!important;
- }
- 
+    user-select: none;
+    transition: all 0.3s ease;
+}
+
+.btn-dia:hover {
+    border-color: var(--redVibrante);
+    color: var(--offWhite);
+}
+
+.btn-check:checked + .btn-dia {
+    background-color: var(--redVibrante);
+    border-color: var(--redVibrante);
+    color: var(--offWhite);
+    box-shadow: 0 4px 12px rgba(255, 51, 51, 0.3);
+}
+
+/* ================================================
+   CAMPO DE LESÕES & TEXTO AUXILIAR
+   ================================================ */
+.form-select-lesoes {
+    height: 130px!important;
+    padding: 8px!important;
+}
+
+.form-select-lesoes option {
+    padding: 10px!important;
+    border-radius: 6px!important;
+    margin-bottom: 2px!important;
+    cursor: pointer!important;
+    background-color: var(--cinzaInput)!important;
+}
+
+.form-select-lesoes option:checked {
+   background-color: var(--redVibrante)!important;
+    color: var(--offWhite)!important;
+}
+
+.form-text {
+    font-size: 0.78rem!important;
+    color: var(--offWhite)!important;
+    margin-top: 8px!important;
+    line-height: 1.4!important;
+}
+
+/* ================================================
+   BOTÃO DE ENVIO
+   ================================================ */
+.form-action {
+    margin-top: 15px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-enviar-ficha {
+    width: 100%;
+    padding: 16px 30px;
+    background-color: var(--redVibrante);
+    color: var(--offWhite);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(255, 51, 51, 0.35);
+    transition: all 0.3s ease;
+}
+
+.btn-enviar-ficha:hover {
+    background-color: var(--redSangue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 51, 51, 0.45);
+}
+
+/* ================================================
+   RESPONSIVIDADE
+   ================================================ */
+@media (max-width: 768px) {
+    .ficha-wrapper {
+        padding: 40px 16px;
+    }
+
+    .ficha-form-card {
+        padding: 25px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .dias-semana-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .dias-semana-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

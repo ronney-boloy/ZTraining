@@ -1,8 +1,3 @@
- <?php
-
-require '_inc/config.php';
-
-?>
  <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -29,7 +24,7 @@ require '_inc/config.php';
     <main class="tipo-cadastro">
 
         <div class="tipo-header">
-            <span class="mini-titulo">ZTRAINING</span>
+            <span class="mini-titulo"></span>
 
             <h1>Como você vai usar a<br><span>ZTraining?</span></h1>
 
