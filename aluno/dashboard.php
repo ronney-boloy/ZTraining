@@ -1,4 +1,4 @@
- <?php
+<?php
   require_once __DIR__ . '/../_inc/config.php';
   require_once __DIR__ . '/../_conn/conect.php';
   require_once __DIR__ . '/../_inc/base.php';
@@ -20,6 +20,8 @@ $usuario = $_SESSION['usuario'];
 */
 $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com treino já montado"
 ?>
+
+
  <!DOCTYPE html>
  <html lang="pt-br">
 
@@ -45,7 +47,7 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
  </head>
 
  <body>
-   <?php include '../_inc/menu-aluno.php'; ?>
+   <?php include '../_inc/menu-aluno.php';?>
     <div class="dash-wrapper">
         <div class="container dash-container">
  

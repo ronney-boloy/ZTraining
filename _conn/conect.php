@@ -1,6 +1,4 @@
 <?php
-
-
 // Função auxiliar para redirecionar com erro, utilizado nas validações
 function redirecionarComErro($pagina, $codigoErro) {
     header("Location: " . BASE_URL . "/$pagina?erro=$codigoErro");
@@ -82,5 +80,3 @@ try {
     error_log("Erro de conexão PDO: ". $e -> getMessage());
     die("Erro de conexão.");
 }
-
-?>
