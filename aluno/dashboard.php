@@ -9,7 +9,7 @@ if (!isset($_SESSION['usuario'])) {
     exit;
 }
  
-$usuario = $_SESSION['usuario'];
+$aluno = $_SESSION['usuario'];
  
 /*
     Por enquanto o dashboard está apenas com a estrutura visual (HTML + CSS).
@@ -53,7 +53,7 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
  
             <!-- ------------CABEÇALHO DE BOAS-VINDAS------------ -->
             <div class="dash-header">
-                <h1>Olá, <span><?= htmlspecialchars($usuario['nome']) ?></span></h1>
+                <h1>Olá, <span><?= htmlspecialchars($aluno['nome']) ?></span></h1>
                 <p>Vamos continuar sua evolução hoje?</p>
             </div>
  
@@ -93,7 +93,7 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
                             <i class="ti ti-barbell"></i>
                         </div>
                         <h3>Montar Treino</h3>
-                        <p>Gere um treino novo com base no seu objetivo, nível e disponibilidade.</p>
+                        <p>Monte o seu treino com base nas recomendações do sistema de acordo com a sua ficha técnica!</p>
                      </a>
                 </div>
                 <!----TREINOS REALIZADOS---->

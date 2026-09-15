@@ -4,11 +4,7 @@ require __DIR__ .'/../_conn/conect.php';
 require_once __DIR__ . '/../_inc/config.php';
 require_once __DIR__ . '/../_inc/base.php';
 
-
-
-
 //VERIFICAÇÃO DE AUTENTICAÇÃO
-
 
 //Meus ids vem daa chave usuario que foi gravada o lloginn nela no aarquvio validarLogin
 if (!isset($_SESSION['usuario']['id']) || !isset($_SESSION['usuario']['alunoID'])) {
@@ -146,7 +142,6 @@ if ($dadosRecebidos === null) {
 
 
     try{
-
     $queryFicha = $conn->prepare("INSERT INTO tblFicha(idAluno, ficPeso, ficAltura, ficNivel, ficObjetivo, ficDia, ficTmpTreino, ficStatus ) VALUES (?,?,?,?,?,?,?,?) ");
 
     $queryFicha  -> execute([$idAluno,  $peso, $altura, $nivel, $objetivo, $diasFormat, $tmpTreino, $statusFicha]);
