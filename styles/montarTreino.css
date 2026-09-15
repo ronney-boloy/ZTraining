@@ -1,0 +1,21 @@
+:root {
+    --pretoPrincipal: #000;
+    --offWhite: rgb(255, 255, 242);
+    --redVibrante: #ff3333;
+    --redSangue: #e74c3c;
+    --redEscuro: #c0392b;
+    --cinzaCard: #111;
+    --cinzaBorda: #292929;
+    --Dourado: #D4AF37;
+    --AzulTech: #3B82F6;
+    --CinzaChumbo: #2B2B2B;
+    --Verdesucesso: #27AE60;
+    --LaranjaEnergia: #FF8C42;
+}
+
+.treino-montagem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}

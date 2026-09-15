@@ -40,7 +40,7 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
    <!----FONT DE ICONES TABLER ICONS----->
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-   <title>ZTraining</title>
+   <title>Painel Administrativo de Aluno | ZTraining </title>
 
 
 

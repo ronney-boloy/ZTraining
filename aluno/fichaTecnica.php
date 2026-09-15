@@ -42,9 +42,6 @@ $lesoes = $lesoesQuery->fetchAll(PDO:: FETCH_ASSOC);
 <body>
 
     <?php include '../_inc/menu.php';?>
- 
-
-
     <header>
         <div class="ZT">
             <p> <?= htmlspecialchars($usuario['nome']) ?> </p>

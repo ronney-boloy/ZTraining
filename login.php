@@ -11,7 +11,7 @@ $mensagensErro = [
     'aluno_naoencontrado' => 'Aluno não foi encontrado dentro do sistema.'
 ];
 
-$erro = $_GET['erro'] ?? null;
+$erro = $_GET['erro'] ?? null;   //Captura o meeu parametro erro na url pelo método GET
 $mensagemErro = ($erro && isset($mensagensErro[$erro])) ? $mensagensErro[$erro] : null;
 
 $old = $_SESSION['old'] ?? [];
