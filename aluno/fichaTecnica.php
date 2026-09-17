@@ -57,7 +57,7 @@ $lesoes = $lesoesQuery->fetchAll(PDO:: FETCH_ASSOC);
                 <p>Olá! Seja muito bem-vindo. Preencha os campos abaixo com os seus dados para começar a utilizar o sistema.<br> Os seus dados estarão seguros e protegidos</p>
             </div>
 
-            <form action="<?= BASE_URL ?>back-end/validarFicha.php" method="POST" class="ficha-form-card">
+            <form action="<?= BASE_URL ?>/back-end/validarFicha.php" method="POST" class="ficha-form-card">
                 
                 <!-- Peso e Altura -->
                 <div class="form-row">

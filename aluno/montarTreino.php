@@ -1,20 +1,37 @@
-<?
+<?php
   require_once __DIR__ . '/../_inc/config.php';
   require_once __DIR__ . '/../_conn/conect.php';
   require_once __DIR__ . '/../_inc/base.php';
 
-if(!isset($_SESSION['usuario'])) {
-    redirecionarComSucesso('index.php','usuario_naologado');
-    die();
-}
 
-$aluno = $_SESSION['usuario'];
+//Verificando se existe na sessão a ficha e o usuario logados
+
+$idAluno = $_SESSION['usuario']['alunoID'];
+
+if(!$idAluno) {
+   redirecionarComErro('aluno/dashboard.php', 'login_naoidentificado');
+   die();
+}
 
 //Selecionando ficha técnica vinculada ao aluno
 
-$queryFicha = $conn->query("SELECT idFicha, idAluno, ficPeso, ficAltura, ficNivel, ficObjetivo, ficDia, ficTmpTreino
-FROM tblFicha WHERE idFicha = ? ");
-$ficha = $queryFicha->fetchAll(PDO::FETCH_ASSOC);
+try {
+     $sql = "SELECT * FROM  tblFicha WHERE  idAluno = ? ORDER BY idFicha DESC LIMIT  1 ";
+     $stmt = $conn ->prepare($sql);
+     $stmt -> execute([$idAluno]);
+
+     $ficha = $stmt->fetch(PDO::FETCH_ASSOC);    //Recupera os resultados e associa na variavel ficha 
+
+     //Ficha nao existe ou nao pertence ao aluno logado
+     if(!$ficha) {
+      redirecionarComErro('aluno/dashboard.php', 'ficha_invalida');
+     }
+
+} catch(PDOException $e) {
+     error_log("Erro ao buscar a ficha" . $e->getMessage());
+     redirecionarComErro('aluno/dashboard.php', 'erro_banco' );
+     die();
+}
 
 ?>
 
@@ -48,20 +65,17 @@ $ficha = $queryFicha->fetchAll(PDO::FETCH_ASSOC);
                </div>
                <div class="ficha">
                   <h4>Análise da sua ficha técnica</h4>
-                  <p> Objetivo: <?=htmlspecialchars($ficha['ficObjetivo'])?></p>
+                  <p class="ficha-p"> Objetivo: <?=htmlspecialchars($ficha['ficObjetivo'])?> </p>
                   <br>
-                  <p> Nível: </p>
+                  <p class="ficha-p"> Nível: <?=htmlspecialchars($ficha['ficNivel']) ?> </p>
                   <br>
-                  <p> Altura: </p>
+                  <p class="ficha-p"> Altura: <?=htmlspecialchars($ficha['ficAltura']) ?> cm </p>
                   <br>
-                  <p> Peso: </p>
+                  <p class="ficha-p"> Peso: <?=htmlspecialchars($ficha['ficPeso'])  ?> kg</p>
                   <br>
-                  <p> Tempo de treino: </p>
+                  <p class="ficha-p"> Tempo de treino: <?=htmlspecialchars($ficha['ficTmpTreino'])  ?> min </p>
                </div>
           </div>
-
-
-
     <?php include '../_inc/footer.php'?>;
 </body>
 </html>

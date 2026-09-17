@@ -19,3 +19,7 @@
     align-items: center;
     margin: 0 auto;
 }
+
+.ficha-p {
+    color: var(--redVibrante);
+}

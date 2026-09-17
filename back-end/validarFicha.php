@@ -17,13 +17,13 @@ $idAluno   = $_SESSION['usuario']['alunoID'];
 
 
 //Recebimento dos dados
-if($_SERVER['REQUEST_METHOD'] ==='POST') {
+if($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 //Filtragem doss dados
 $filtrosRecebidos = [
     'objetivo'  => FILTER_SANITIZE_SPECIAL_CHARS, // Texto 'emagrecimento', 'hipertrofia'
     'nivel'     => FILTER_SANITIZE_SPECIAL_CHARS, // Texto  'iniciante', 'avancado'
-    'tmp_treino' => FILTER_SANITIZE_SPECIAL_CHARS, // Texto ou número do tempo de treino
+    'duracao' => FILTER_SANITIZE_SPECIAL_CHARS, // Texto ou número do tempo de treino
 
     'peso' => [
         'filter' => FILTER_SANITIZE_NUMBER_FLOAT, // Aceita números com ponto/vírgula
@@ -46,7 +46,7 @@ $filtrosRecebidos = [
     ]
 ];
 
-$dadosRecebidos = filter_input_array(INPUT_POST, $filtrosRecebidos);
+$dadosRecebidos = filter_input_array( INPUT_POST, $filtrosRecebidos);
 
 if ($dadosRecebidos === null) {
         redirecionarComErro('/aluno/fichaTecnica.php', 'dados_invalidos');
@@ -59,7 +59,7 @@ if ($dadosRecebidos === null) {
     $altura            = isset($dadosRecebidos['altura']) ? trim($dadosRecebidos['altura']) : '';
     $objetivo          = isset($dadosRecebidos['objetivo']) ? trim($dadosRecebidos['objetivo']) : '';
     $nivel             = isset($dadosRecebidos['nivel']) ? trim($dadosRecebidos['nivel']) : '';
-    $tmpTreino         = isset($dadosRecebidos['tmp_treino']) ? trim($dadosRecebidos['tmp_treino']) : '';
+    $tmpTreino         = isset($dadosRecebidos['duracao']) ? trim($dadosRecebidos['duracao']) : '';
     $dias              = is_array($dadosRecebidos['dias'] ?? null) ? $dadosRecebidos['dias'] : [];
     $lesoesSelecionadas = is_array($dadosRecebidos['lesoes'] ?? null) ? $dadosRecebidos['lesoes'] : [];
 
@@ -69,12 +69,12 @@ if ($dadosRecebidos === null) {
         'altura'     => $altura,
         'objetivo'   => $objetivo,
         'nivel'      => $nivel,
-        'tmp_treino' => $tmpTreino,
+        'duracao'    =>  $tmpTreino,
         'dias'       => $dias,
         'lesoes'     => $lesoesSelecionadas
     ];
 
-    // 1. Validação de campos obrigatórios vazios
+    // 1. Validação de campos obrigatórios que estão vazios
     if (empty($peso) || empty($altura) || empty($objetivo) || empty($nivel) || empty($tmpTreino) || empty($dias)) {
         redirecionarComErro('/aluno/fichaTecnica.php', 'campos_vazios');
         die();
@@ -93,14 +93,14 @@ if ($dadosRecebidos === null) {
     }
 
     // 4. Validação do Objetivo 
-    $objetivosValidos = ['Hipertrofria',  'Força', 'Resistência', 'Emagrecimento'];
+    $objetivosValidos = ['Hipertrofia',  'Força', 'Resistência', 'Emagrecimento'];
     if (!in_array($objetivo, $objetivosValidos, true)) {
         redirecionarComErro('/aluno/fichaTecnica.php', 'objetivo_invalido');
         die();
     }
 
     // 5. Validação do Nível de Experiência 
-    $niveisValidos = [ 'Iniciante', 'Intermediario', 'Avançado'];
+    $niveisValidos = [ 'Iniciante', 'Intermediário', 'Avançado'];
     if (!in_array($nivel, $niveisValidos, true)) {
         redirecionarComErro('/aluno/fichaTecnica.php', 'nivel_invalido');
         die();
@@ -141,31 +141,21 @@ if ($dadosRecebidos === null) {
 
 
 
-    try{
-    $queryFicha = $conn->prepare("INSERT INTO tblFicha(idAluno, ficPeso, ficAltura, ficNivel, ficObjetivo, ficDia, ficTmpTreino, ficStatus ) VALUES (?,?,?,?,?,?,?,?) ");
+    try{    
+    $queryFicha = $conn-> prepare("INSERT INTO tblFicha(idAluno, ficPeso, ficAltura, ficNivel, ficObjetivo, ficDia, ficTmpTreino, ficStatus ) VALUES (?,?,?,?,?,?,?,?) ");
 
     $queryFicha  -> execute([$idAluno,  $peso, $altura, $nivel, $objetivo, $diasFormat, $tmpTreino, $statusFicha]);
- 
 
-    } catch(PDOException $e) {
+    $idFicha = $conn -> lastInsertId(); //Captura o id da ficha que acabou de ser criada
+
+    //Salvando a ficha na sessão
+     $_SESSION['ficha'] = $idFicha;
+
+     } catch(PDOException $e) {
         error_log("Erro no cadastro da ficha: " . $e->getMessage());
         redirecionarComErro('/aluno/fichaTecnica.php', 'erro_banco');
         die();
-    }
-
-    //Gravando a ficha
-
-    $_SESSION['ficha'] = [
-        'alunoID' => $idAluno,
-        'peso'  => $peso,
-        'altura' => $altura,
-        'nivel' => $nivel,
-        'objetivo' => $objetivo,
-        'diasdeTreino' => $diasFormat,
-        'TempodeTreino' => $tmpTreino,
-        'Status' => $statusFicha,
-    ];
-    
+      }
 
     // Redireciona com sucesso
     redirecionarComSucesso('aluno/dashboard.php', 'ficha_cadastrada');
