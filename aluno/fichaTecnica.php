@@ -100,25 +100,25 @@ $lesoes = $lesoesQuery->fetchAll(PDO:: FETCH_ASSOC);
                 <div class="form-group">
                     <label>Dias da Semana Disponíveis</label>
                     <div class="dias-semana-grid">
-                        <input type="checkbox" name="dias[]" value="Seg" id="dia-seg" class="btn-check">
+                        <input type="checkbox" name="dias[]" value="1" id="dia-seg" class="btn-check">
                         <label for="dia-seg" class="btn-dia">Seg</label>
 
-                        <input type="checkbox" name="dias[]" value="Ter" id="dia-ter" class="btn-check">
+                        <input type="checkbox" name="dias[]" value="2" id="dia-ter" class="btn-check">
                         <label for="dia-ter" class="btn-dia">Ter</label>
 
-                        <input type="checkbox" name="dias[]" value="Qua" id="dia-qua" class="btn-check">
+                        <input type="checkbox" name="dias[]" value="3" id="dia-qua" class="btn-check">
                         <label for="dia-qua" class="btn-dia">Qua</label>
 
-                        <input type="checkbox" name="dias[]" value="Qui" id="dia-qui" class="btn-check">
+                        <input type="checkbox" name="dias[]" value="4" id="dia-qui" class="btn-check">
                         <label for="dia-qui" class="btn-dia">Qui</label>
 
-                        <input type="checkbox" name="dias[]" value="Sex" id="dia-sex" class="btn-check">
+                        <input type="checkbox" name="dias[]" value="5" id="dia-sex" class="btn-check">
                         <label for="dia-sex" class="btn-dia">Sex</label>
 
-                        <input type="checkbox" name="dias[]" value="Sáb" id="dia-sab" class="btn-check">
+                        <input type="checkbox" name="dias[]" value="6" id="dia-sab" class="btn-check">
                         <label for="dia-sab" class="btn-dia">Sáb</label>
 
-                        <input type="checkbox" name="dias[]" value="Dom" id="dia-dom" class="btn-check">
+                        <input type="checkbox" name="dias[]" value="7" id="dia-dom" class="btn-check">
                         <label for="dia-dom" class="btn-dia">Dom</label>
                     </div>
                 </div>

@@ -64,7 +64,7 @@ try {
                   <p> Recomendações de exercícios baseada na sua ficha </p> 
                </div>
                <div class="ficha">
-                  <h4>Análise da sua ficha técnica</h4>
+                  <h4>Sua ficha técnica</h4>
                   <p class="ficha-p"> Objetivo: <?=htmlspecialchars($ficha['ficObjetivo'])?> </p>
                   <br>
                   <p class="ficha-p"> Nível: <?=htmlspecialchars($ficha['ficNivel']) ?> </p>
@@ -74,6 +74,19 @@ try {
                   <p class="ficha-p"> Peso: <?=htmlspecialchars($ficha['ficPeso'])  ?> kg</p>
                   <br>
                   <p class="ficha-p"> Tempo de treino: <?=htmlspecialchars($ficha['ficTmpTreino'])  ?> min </p>
+               </div>
+               <div class="semana">
+                   <div class="semana-container">
+                     <h4>Sua semana de treino</h4>
+                     <p> Indentificamos esses dias disponiveis de treinos na sua ficha <p>
+                     <div class="dias-semana">
+
+                     </div> 
+
+                     <div class="dias-marcados">
+                    
+                     </div>
+                   </div>
                </div>
           </div>
     <?php include '../_inc/footer.php'?>;
