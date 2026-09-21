@@ -54,7 +54,7 @@ $lesoes = $lesoesQuery->fetchAll(PDO:: FETCH_ASSOC);
             <div class="ficha-header">
                 <span class="mini-titulo">AVALIAÇÃO INICIAL</span>
                 <h1>Preencha a sua <span>Ficha Técnica</span></h1>
-                <p>Olá! Seja muito bem-vindo. Preencha os campos abaixo com os seus dados para começar a utilizar o sistema.<br> Os seus dados estarão seguros e protegidos</p>
+                <p>Olá! Seja muito bem-vindo. Preencha os campos abaixo com os seus dados para começar a utilizar o sistema.</p>
             </div>
 
             <form action="<?= BASE_URL ?>/back-end/validarFicha.php" method="POST" class="ficha-form-card">
@@ -125,7 +125,7 @@ $lesoes = $lesoesQuery->fetchAll(PDO:: FETCH_ASSOC);
 
                 <!-- Duração do Treino -->
                 <div class="form-group">
-                    <label for="duracao">Duração do Treino por Dia</label>
+                    <label for="duracao">Duração do treino por dia</label>
                     <select name="duracao" id="duracao" class="form-select" required>
                         <option value="" disabled selected>Selecione o tempo...</option>
                         <option value="30">30 minutos</option>
@@ -134,6 +134,21 @@ $lesoes = $lesoesQuery->fetchAll(PDO:: FETCH_ASSOC);
                         <option value="90">1h 30min</option>
                         <option value="120">2h</option>
                         <option value="150">2h 30min ou mais</option>
+                    </select>
+                </div>
+
+                  <!-- Divisao Escolhida de treino -->
+                <div class="form-group">
+                    <label for="duracao">Escolha a divisão de treino desejada </label>
+                    <select name="divisao[]" id="div-treino" class="form-select" required>
+                        <option value="" disabled selected>Selecione a divisão: </option>
+                        <option value="1">FULL-BODY <span class="treino-span">( 1 treino na semana - iniciante )</span></option>
+                        <option value="2">A ( 1  treino na semana - Iniciante) </option>
+                        <option value= "3">AB ( 2  treinos na semana - Iniciante)</option>
+                        <option value="4">ABC ( 3  treinos na semana  - Intermediário)</option>
+                        <option value="5">ABCD ( 4  treinos na semana - Intermediário)</option>
+                        <option value="6">ABCDE ( 5  treinos na semana - Avançado )</option>
+                        <option value="7">ABCDEF ( 6  treinos na semana - Avançado e + riscos)</option>
                     </select>
                 </div>
 

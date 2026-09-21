@@ -25,6 +25,7 @@ $filtrosRecebidos = [
     'nivel'     => FILTER_SANITIZE_SPECIAL_CHARS, // Texto  'iniciante', 'avancado'
     'duracao' => FILTER_SANITIZE_SPECIAL_CHARS, // Texto ou número do tempo de treino
 
+
     'peso' => [
         'filter' => FILTER_SANITIZE_NUMBER_FLOAT, // Aceita números com ponto/vírgula
         'flags' => FILTER_FLAG_ALLOW_FRACTION,  //Remove ponnto e virgula para eu fazer o replace na validação a seguir
@@ -38,6 +39,11 @@ $filtrosRecebidos = [
     'dias' => [
         'filter' => FILTER_SANITIZE_SPECIAL_CHARS,   //Valida ou Limpa
         'flags'  => FILTER_REQUIRE_ARRAY, //Avisa ao PHP quee o valor recebido o HTML é um array
+    ],
+
+    'divisao' => [
+         'flags' => FILTER_REQUIRE_ARRAY,
+         'filter' => FILTER_SANITIZE_SPECIAL_CHARS,
     ],
 
     'lesoes' => [
@@ -61,6 +67,7 @@ if ($dadosRecebidos === null) {
     $nivel             = isset($dadosRecebidos['nivel']) ? trim($dadosRecebidos['nivel']) : '';
     $tmpTreino         = isset($dadosRecebidos['duracao']) ? trim($dadosRecebidos['duracao']) : '';
     $dias              = is_array($dadosRecebidos['dias'] ?? null) ? $dadosRecebidos['dias'] : [];
+    $divisao = is_array($dadosRecebidos['divisao'] ?? null) ? $dadosRecebidos['divisao']:  [];
     $lesoesSelecionadas = is_array($dadosRecebidos['lesoes'] ?? null) ? $dadosRecebidos['lesoes'] : [];
 
     // Salva os dados na sessão para preencher o formulário novamente em caso de erro
@@ -71,6 +78,7 @@ if ($dadosRecebidos === null) {
         'nivel'      => $nivel,
         'duracao'    =>  $tmpTreino,
         'dias'       => $dias,
+        'divisao' => $divisao,
         'lesoes'     => $lesoesSelecionadas
     ];
 
