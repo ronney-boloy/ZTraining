@@ -116,20 +116,16 @@ try {
                              <span class="ficha-label">  <a href="fichaTecnica.php">  Editar Ficha Técnica  </span> </a>
                      </div>
                  </div>
-             </div>         
-               <div class="semana">
-                   <div class="semana-container">
-                     <h4>Seus dias de treino </h4>
-                     <p> Selecione os dias e começe a montar o seu treino! <p>
-                     <div class="dias-semana">
+             </div>      
+             <div class= dias-container> 
+                 <h4>Dias de treino</h4>
+                 <p> Selecione o dia e veja os exercicios recomendados
+                 <div class="row">
+                   <div class="col"> 
 
-                     </div> 
-
-                     <div class="dias-marcados">
-                    
-                     </div>
-                   </div>
-               </div>
+                   </div> 
+                </div>
+              </div>   
           </div>
     <?php include '../_inc/footer.php';?>
 </body>
