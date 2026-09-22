@@ -114,10 +114,15 @@ if ($dadosRecebidos === null) {
         die();
     }
 
+//Procura os dias cadastrados no banco para fazer a validação
+    $DiasSQL = $conn->prepare("SELECT idDias FROM tblDias ORDER BY idDias DESC");
+    $DiasSQL ->execute();
+
+    $diasValidos = $DiasSQL->fetchAll(PDO::FETCH_COLUMN); //Associou no array [1,2,3,4,5 etc]
+   
     // 6. Validação dos Dias da Semana 
-    $diasValidos = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
     foreach ($dias as $dia) {
-        if (!in_array($dia, $diasValidos, true)) {
+        if (!in_array((int) $dia, $diasValidos, true)) {
             redirecionarComErro('/aluno/fichaTecnica.php', 'dias_invalidos');
             die();
         }
@@ -130,7 +135,17 @@ if ($dadosRecebidos === null) {
         die();
     }
 
-    // 8. Validação das Lesões (Garante que são números inteiros válidos)
+
+   /* //8. Validação de divisões de treinos
+
+    $divisoesValidas = ['FULL-BODY', 'A', 'AB', 'ABC', 'ABCD', 'ABCDE', 'ABCDEF'];
+     if(!in_array($divisao, $divisoesValidas, true)) {
+        redirecionarComErro('/aluno/fichaTecnica.php', 'divisoes_invalidas');
+        die();
+     }
+*/
+
+    // 9. Validação das Lesões (Garante que são números inteiros válidos)
     foreach ($lesoesSelecionadas as $idLesao) {
         if (!filter_var($idLesao, FILTER_VALIDATE_INT)) {
             redirecionarComErro('/aluno/fichaTecnica.php', 'lesao_invalida');
@@ -150,17 +165,29 @@ if ($dadosRecebidos === null) {
 
 
     try{    
-    $queryFicha = $conn-> prepare("INSERT INTO tblFicha(idAluno, ficPeso, ficAltura, ficNivel, ficObjetivo, ficDia, ficTmpTreino, ficStatus ) VALUES (?,?,?,?,?,?,?,?) ");
 
-    $queryFicha  -> execute([$idAluno,  $peso, $altura, $nivel, $objetivo, $diasFormat, $tmpTreino, $statusFicha]);
+    $conn -> beginTransaction(); //Evita inserção de dados inconsistentes no banco de dados
+    
+    $queryFicha = $conn-> prepare("INSERT INTO tblFicha(idAluno, ficPeso, ficAltura, ficNivel, ficObjetivo,  ficTmpTreino, ficStatus ) VALUES (?,?,?,?,?,?,?) ");
+
+    $queryFicha -> execute([$idAluno, $peso, $altura, $niveisValidos, $objetivosValidos, $temposValidos, $statusFicha]);
 
     $idFicha = $conn -> lastInsertId(); //Captura o id da ficha que acabou de ser criada
 
     //Salvando a ficha na sessão
      $_SESSION['ficha'] = $idFicha;
 
+     //Enviando os dados para a tabela de relacionamento 
+
+     $queryDias = $conn-> prepare ("INSERT INTO tblficha_dias (idFicha, idDias) VALUES (?, ?) ");
+          foreach($dias as $idDia) {
+              $queryDias -> execute([$idFicha, $idDia]);
+          }
+
+     $conn -> commit(); //Confima td que foi feito desde "begintransaction" salvando realmente no banco de dados
+
      } catch(PDOException $e) {
-        error_log("Erro no cadastro da ficha: " . $e->getMessage());
+        $conn-> rollBack(); //Desfaz tudo que foi feito em caso de erro 
         redirecionarComErro('/aluno/fichaTecnica.php', 'erro_banco');
         die();
       }

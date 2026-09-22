@@ -14,6 +14,19 @@ $usuario = $_SESSION['usuario'];
 
 $lesoesQuery = $conn ->query("SELECT idLesao, lesNome FROM tblLesao ORDER BY lesNome ASC");
 $lesoes = $lesoesQuery->fetchAll(PDO:: FETCH_ASSOC);
+
+$diasQuery = $conn -> prepare("SELECT idDias, diaNome FROM tblDias ORDER BY idDias ASC ");
+$diasQuery -> execute();
+
+$dias = $diasQuery->fetchAll(PDO:: FETCH_ASSOC);
+
+$divisaoQuery = $conn -> prepare("SELECT idDivisao, div_Nome FROM tblDivisao ORDER BY idDivisao ASC ");
+$divisaoQuery  -> execute();
+
+$divisao = $divisaoQuery-> fetchAll(PDO:: FETCH_ASSOC);
+
+
+
 ?>
 
 <!DOCTYPE html>
@@ -97,31 +110,16 @@ $lesoes = $lesoesQuery->fetchAll(PDO:: FETCH_ASSOC);
                 </div>
 
                 <!-- Dias da Semana -->
-                <div class="form-group">
+            <div class="form-group">
                     <label>Dias da Semana Disponíveis</label>
                     <div class="dias-semana-grid">
-                        <input type="checkbox" name="dias[]" value="1" id="dia-seg" class="btn-check">
-                        <label for="dia-seg" class="btn-dia">Seg</label>
-
-                        <input type="checkbox" name="dias[]" value="2" id="dia-ter" class="btn-check">
-                        <label for="dia-ter" class="btn-dia">Ter</label>
-
-                        <input type="checkbox" name="dias[]" value="3" id="dia-qua" class="btn-check">
-                        <label for="dia-qua" class="btn-dia">Qua</label>
-
-                        <input type="checkbox" name="dias[]" value="4" id="dia-qui" class="btn-check">
-                        <label for="dia-qui" class="btn-dia">Qui</label>
-
-                        <input type="checkbox" name="dias[]" value="5" id="dia-sex" class="btn-check">
-                        <label for="dia-sex" class="btn-dia">Sex</label>
-
-                        <input type="checkbox" name="dias[]" value="6" id="dia-sab" class="btn-check">
-                        <label for="dia-sab" class="btn-dia">Sáb</label>
-
-                        <input type="checkbox" name="dias[]" value="7" id="dia-dom" class="btn-check">
-                        <label for="dia-dom" class="btn-dia">Dom</label>
+              <?php foreach($dias as $dia): ?>
+                  <input type="checkbox" name="dias[]" value="<?= htmlspecialchars($dia['idDias']) ?>"
+                         id="dia-<?= htmlspecialchars($dia['idDias']) ?>" class="btn-check">
+                        <label for="dia-<?= htmlspecialchars($dia['idDias']) ?>" class="btn-dia"><?= htmlspecialchars  ($dia['diaNome']) ?></label>
+                <?php endforeach; ?>  
                     </div>
-                </div>
+           </div>
 
                 <!-- Duração do Treino -->
                 <div class="form-group">
@@ -138,19 +136,15 @@ $lesoes = $lesoesQuery->fetchAll(PDO:: FETCH_ASSOC);
                 </div>
 
                   <!-- Divisao Escolhida de treino -->
-                <div class="form-group">
+           <!---    <div class="form-group">
                     <label for="duracao">Escolha a divisão de treino desejada </label>
                     <select name="divisao[]" id="div-treino" class="form-select" required>
-                        <option value="" disabled selected>Selecione a divisão: </option>
-                        <option value="1">FULL-BODY <span class="treino-span">( 1 treino na semana - iniciante )</span></option>
-                        <option value="2">A ( 1  treino na semana - Iniciante) </option>
-                        <option value= "3">AB ( 2  treinos na semana - Iniciante)</option>
-                        <option value="4">ABC ( 3  treinos na semana  - Intermediário)</option>
-                        <option value="5">ABCD ( 4  treinos na semana - Intermediário)</option>
-                        <option value="6">ABCDE ( 5  treinos na semana - Avançado )</option>
-                        <option value="7">ABCDEF ( 6  treinos na semana - Avançado e + riscos)</option>
+                    <option value=" " disabled selected>Selecione a divisão: </option>
+                      <?php foreach($divisao as $divisoes): ?> 
+                        <option value="<?=htmlspecialchars($divisoes['idDivisao'])?>"><?= htmlspecialchars($divisoes['div_Nome']) ?></option>
+                       <?php endforeach;?> 
                     </select>
-                </div>
+                </div>  -->
 
                 <!-- Lesões / Limitações -->
                 <div class="form-group">
