@@ -106,14 +106,14 @@ try {
                       </div>
                      <div class="col">
                               <span class = "ficha-label"> Tempo de Treino:
-                              <span class="ficha-dados">  <?=htmlspecialchars($ficha['ficTmpTreino'])?> gimin </span>
+                              <span class="ficha-dados">  <?=htmlspecialchars($ficha['ficTmpTreino'])?> min </span>
                      </div>
                      <div class="col">
                               <span class = "ficha-label"> Divisão de Treino: 
                               <span class="ficha-dados">  <?=htmlspecialchars($divisao['div_Nome'])?> </span>
                      </div>
                      <div class="col">
-                              <a href="fichaTecnica.php"> <p class="ficha-p"> Editar Ficha Técnica  </p> </a>
+                             <span class="ficha-label">  <a href="fichaTecnica.php">  Editar Ficha Técnica  </span> </a>
                      </div>
                  </div>
              </div>         

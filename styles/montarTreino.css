@@ -44,8 +44,6 @@ body {
 .treino-montagem {
     display: flex;
     flex-direction: column;
-    
-    
     flex-wrap: wrap;
     padding: 20px;
     background: linear-gradient(135deg, #1c1c1c 0%, #141414 100%);
@@ -144,8 +142,13 @@ body {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.6px;
+    
 }
  
+a {
+    text-decoration: none;
+    color: #999;
+}
 .ficha-dados {
     color: var(--offWhite);
     font-size: 1.0rem;
