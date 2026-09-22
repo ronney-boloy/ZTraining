@@ -2,7 +2,7 @@
 
 require __DIR__ .'/../_conn/conect.php';
 require_once __DIR__ . '/../_inc/config.php';
-require_once __DIR__ . '/../_inc/base.php';
+require __DIR__ .'/../_inc/base.php';
 
 //VERIFICAÇÃO DE AUTENTICAÇÃO
 
@@ -136,14 +136,17 @@ if ($dadosRecebidos === null) {
     }
 
 
-   /* //8. Validação de divisões de treinos
+  //8. Validação de divisões de treinos
 
-    $divisoesValidas = ['FULL-BODY', 'A', 'AB', 'ABC', 'ABCD', 'ABCDE', 'ABCDEF'];
-     if(!in_array($divisao, $divisoesValidas, true)) {
+$sqlDivisao = $conn->prepare("SELECT idDivisao from tblDivisao ORDER BY idDivisao DESC");
+$sqlDivisao ->execute();
+
+$divisoesValidas = $sqlDivisao->fetchAll(PDO::FETCH_COLUMN);
+
+     if(!in_array((int)$divisao, $divisoesValidas, true)) {
         redirecionarComErro('/aluno/fichaTecnica.php', 'divisoes_invalidas');
         die();
      }
-*/
 
     // 9. Validação das Lesões (Garante que são números inteiros válidos)
     foreach ($lesoesSelecionadas as $idLesao) {
@@ -170,7 +173,7 @@ if ($dadosRecebidos === null) {
     
     $queryFicha = $conn-> prepare("INSERT INTO tblFicha(idAluno, ficPeso, ficAltura, ficNivel, ficObjetivo,  ficTmpTreino, ficStatus ) VALUES (?,?,?,?,?,?,?) ");
 
-    $queryFicha -> execute([$idAluno, $peso, $altura, $niveisValidos, $objetivosValidos, $temposValidos, $statusFicha]);
+    $queryFicha -> execute([$idAluno, $peso, $altura, $nivel, $objetivo, $tmpTreino, $statusFicha]);
 
     $idFicha = $conn -> lastInsertId(); //Captura o id da ficha que acabou de ser criada
 
@@ -183,6 +186,15 @@ if ($dadosRecebidos === null) {
           foreach($dias as $idDia) {
               $queryDias -> execute([$idFicha, $idDia]);
           }
+
+     //Envio de dados para a 2° tabela de relacionamento
+     
+     $queryDivisao = $conn->prepare("INSERT INTO tblAluno_Divisao (idAluno, idDivisao) VALUES (?,?)");
+          foreach($divisao as $idDivisao) {
+              $queryDivisao->execute([$idAluno, $idDivisao]);
+          }
+         
+
 
      $conn -> commit(); //Confima td que foi feito desde "begintransaction" salvando realmente no banco de dados
 

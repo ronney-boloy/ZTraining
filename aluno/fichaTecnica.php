@@ -136,7 +136,7 @@ $divisao = $divisaoQuery-> fetchAll(PDO:: FETCH_ASSOC);
                 </div>
 
                   <!-- Divisao Escolhida de treino -->
-           <!---    <div class="form-group">
+               <div class="form-group">
                     <label for="duracao">Escolha a divisão de treino desejada </label>
                     <select name="divisao[]" id="div-treino" class="form-select" required>
                     <option value=" " disabled selected>Selecione a divisão: </option>
@@ -144,7 +144,7 @@ $divisao = $divisaoQuery-> fetchAll(PDO:: FETCH_ASSOC);
                         <option value="<?=htmlspecialchars($divisoes['idDivisao'])?>"><?= htmlspecialchars($divisoes['div_Nome']) ?></option>
                        <?php endforeach;?> 
                     </select>
-                </div>  -->
+                </div>  
 
                 <!-- Lesões / Limitações -->
                 <div class="form-group">
