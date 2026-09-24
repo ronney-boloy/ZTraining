@@ -33,7 +33,7 @@ header {
 
 .ZT {
   width: 200px;
-  height: 50 px;
+  height: 50px;
   color: rgb(255, 255, 242);
   margin: 0;
   padding: 0;
@@ -239,7 +239,7 @@ header {
 
 /* Responsividade*/
 @media (max-width: 768px) {
-  .content-wrapper {
+  .container {
     flex-direction: column;
     gap: 30px;
   }
@@ -286,9 +286,9 @@ header {
     display: flex;
     justify-content: center;
     align-items: center;
-    width:30%;
-    padding: 5px;
-    margin: 20px;
+   /* width: 30%; isso css entendesse "oi vcs precisam ficar lado a lado*/
+    padding: 10px;
+   /*margin: 20px; se colocar essa precisaria do width de 30*/
    
 }
 
@@ -362,6 +362,21 @@ header {
 /* ================================================
    Sessão das Funcionalidades
    ================================================ */
+/* Titulo
+subtitulo
+os dois cards um ao lado do outro
+
+Os cards vai fica 100 para 2( pega 2% para cada de margem para ver como fica e se não estiver muito apertado 
+titulo ocupa a parte de um todo na parte de cima
+subtitulo fica menor abaixo, tambem ocupando o espaço de um "todo"
+Essa divisão fica como 6-6 no bootstrap
+
+Aproveita e o título e subtítulo não fica se movendo, fica travado, precisa arrumar isso em ambas as situações, tanto pro mobile quando para notebook
+
+colocar essa parte na de responsividade para não mudar todo? ou deixa as duas versões iguais,tanto para computador como para mobile
+
+VERIFICAR: a linha vermelha que se divide e fica branca
+*/
 
 .functions-title {
   text-align: center;
@@ -383,7 +398,6 @@ header {
 }
 
 .functions {
-  
   display: flex;
   align-items: center;
   justify-content: center;
@@ -503,7 +517,7 @@ header {
 .hr-card {
   border: none;
   border-top: 2px solid rgba(0, 0, 0, 0.25);
-  margin: 12px 0;
+  /*margin: 12px 0;*/
 }
 
 /* Espaço entre as linhas do carrossel quando quebram no mobile */
@@ -580,6 +594,17 @@ header {
   .carousel-control-next {
     width: 8%;
   }
+
+   .col-md-4.personalizado {
+        width: 100%;
+        padding: 10px 20px;
+        margin: 0;
+    }
+
+    .card-personalizado {
+        width: 100%;
+        max-width: 350px;
+    }
 }
 
 
@@ -648,5 +673,3 @@ header {
     font-size: 1.8rem;
   }
 }
-
-

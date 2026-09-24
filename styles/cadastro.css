@@ -5,6 +5,8 @@
    ================================================ */
 
 .formulario-cadastro {
+    display: flex;
+    flex-direction: column;
     padding: 5rem 3rem 2.6rem;
     max-width: 580px; /* trava a largura pra ficar elegante em coluna única, evita esticar demais */
     margin: 0 auto;
@@ -87,7 +89,7 @@
 
 .formulario-cadastro .input-group {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     gap: 1.1rem;
     padding: 1rem 0 0.4rem;
 }
@@ -201,7 +203,7 @@
     }
 
     .formulario-cadastro .form-header {
-        flex-direction: column;
+        flex-direction: row;
         align-items: flex-start;
         gap: 12px;
     }

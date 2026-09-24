@@ -20,7 +20,7 @@
 }
 
 body {
-   background-color: var(--pretoPrincipal);
+   background-color: var(--cinzaCard);
     background-image:
       radial-gradient(circle at 20% 30%, rgba(255, 51, 51, 0.08), transparent 40%),
       radial-gradient(circle at 70% 80%, rgba(255, 51, 51, 0.08), transparent 40%),
@@ -35,6 +35,7 @@ body {
     flex-direction: column;
 }
 
+
 .container {
     border-radius: 12px;
     padding: 8px 10px;
@@ -44,10 +45,11 @@ body {
 .treino-montagem {
     display: flex;
     flex-direction: column;
+    margin: 0 auto;
     flex-wrap: wrap;
     padding: 20px;
     background: linear-gradient(135deg, #1c1c1c 0%, #141414 100%);
-    border: 1px solid var(--cinzaBorda);
+    border: 1px solid var(--redSangue);
     border-radius: 12px;
     width: 50%;
     height: 100%;
@@ -73,7 +75,6 @@ body {
     width: 54px;
     height: 54px;
     border-radius: 12px;
-    background-color: #1c1c1c;
     color: var(--redVibrante);
     display: flex;
     align-items: center;
@@ -81,6 +82,7 @@ body {
     font-size: 2.0rem;
     margin-bottom: 22px;
     transition: all 0.3s ease;
+    margin-top: 2%;
 }
  
 .dash-card:hover .dash-card-icone {
@@ -154,16 +156,353 @@ a {
     font-weight: 700;
 }
 
-.dias-container {
+/* .dias-container {
     display: flex;
-    padding: 10px 20px;
+    padding: 15px 20px;
    background: linear-gradient(135deg, #1c1c1c 0%, #141414 100%);
-   border: 1px solid var(--cinzaBorda);
+   border: 1px solid var(--redSangue);
    width: 70%;
    height: 100%;
-   border-radius: 10px;
+   border-radius: 12px;
    margin-top: 5%;
+   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  
+}
+
+.dias-container h4 {
+     display: flex;
+     gap: 19px;
+    color: var(--offWhite);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-top: 1%;
+    margin-left: 2%;
+}
+
+.dias-container p {
+    padding: 15px;
+    color: #a3a3a3;
+    font-size: 0.92rem;
+    margin-left: 1%;
+} */
+
+/* =========================================================
+   ADICIONE (ou substitua) este bloco no seu montarTreino.css
+   Acrescenta: imagem no card, seleção por checkbox e botão salvar
+   ========================================================= */
+
+.dias-container {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, #1c1c1c 0%, #141414 100%);
+    border: 1px solid var(--redSangue);
+    width: 70%;
+    border-radius: 12px;
+    margin-top: 5%;
+    margin-bottom: 5%;
+}
+
+.dias-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.dias-header h4 {
+    color: var(--offWhite);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.dias-header p {
+    color: #a3a3a3;
+    font-size: 0.92rem;
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+/* ===== Seletor de dias (A / B / C) ===== */
+
+.dia-selector {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0 6px;
+}
+
+.dia-radio-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dia-btn {
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    min-width: 84px;
+    padding: 12px 20px;
+    background-color: var(--cinzaCard);
+    border: 1px solid var(--cinzaBorda);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dia-btn .dia-letra {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--offWhite);
+}
+
+.dia-btn .dia-data {
+    font-size: 0.78rem;
+    color: #999;
+    margin-top: 3px;
+}
+
+.dia-btn:hover {
+    border-color: var(--redVibrante);
+    transform: translateY(-3px);
+}
+
+.dia-radio-input:checked + .dia-btn {
+    background-color: var(--redVibrante);
+    border-color: var(--redVibrante);
+}
+
+.dia-radio-input:checked + .dia-btn .dia-letra,
+.dia-radio-input:checked + .dia-btn .dia-data {
+    color: var(--offWhite);
+}
+
+/* ===== Painel de cada dia ===== */
+
+.dia-painel {
+    display: none;
+    margin-top: 22px;
+}
+
+.dias-container:has(#dia-a:checked) #painel-dia-a,
+.dias-container:has(#dia-b:checked) #painel-dia-b,
+.dias-container:has(#dia-c:checked) #painel-dia-c {
+    display: block;
+}
+
+.painel-titulo {
+    color: #999;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.form-treino-dia {
+    display: block;
+}
+
+/* ===== Seletor de músculo ===== */
+
+.musculo-selector {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.musculo-radio-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.musculo-btn {
+    padding: 8px 18px;
+    background-color: transparent;
+    border: 1px solid var(--cinzaBorda);
+    border-radius: 30px;
+    color: #999;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.musculo-btn:hover {
+    border-color: var(--Dourado);
+    color: var(--offWhite);
+}
+
+.musculo-radio-input:checked + .musculo-btn {
+    background-color: var(--Dourado);
+    border-color: var(--Dourado);
+    color: var(--pretoPrincipal);
+}
+
+/* ===== Painel de exercícios ===== */
+
+.exercicios-painel {
+    display: none;
+}
+
+.dia-painel:has(#musculo-a-peito:checked) #ex-a-peito,
+.dia-painel:has(#musculo-a-costas:checked) #ex-a-costas,
+.dia-painel:has(#musculo-a-ombro:checked) #ex-a-ombro,
+.dia-painel:has(#musculo-a-perna:checked) #ex-a-perna,
+.dia-painel:has(#musculo-a-braco:checked) #ex-a-braco,
+.dia-painel:has(#musculo-a-abdomen:checked) #ex-a-abdomen,
+.dia-painel:has(#musculo-b-peito:checked) #ex-b-peito,
+.dia-painel:has(#musculo-b-costas:checked) #ex-b-costas,
+.dia-painel:has(#musculo-b-ombro:checked) #ex-b-ombro,
+.dia-painel:has(#musculo-b-perna:checked) #ex-b-perna,
+.dia-painel:has(#musculo-b-braco:checked) #ex-b-braco,
+.dia-painel:has(#musculo-b-abdomen:checked) #ex-b-abdomen,
+.dia-painel:has(#musculo-c-peito:checked) #ex-c-peito,
+.dia-painel:has(#musculo-c-costas:checked) #ex-c-costas,
+.dia-painel:has(#musculo-c-ombro:checked) #ex-c-ombro,
+.dia-painel:has(#musculo-c-perna:checked) #ex-c-perna,
+.dia-painel:has(#musculo-c-braco:checked) #ex-c-braco,
+.dia-painel:has(#musculo-c-abdomen:checked) #ex-c-abdomen {
+    display: block;
+}
+
+.exercicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+}
+
+/* ===== Card do exercício (agora é um <label> clicável com checkbox) ===== */
+
+.exercicio-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.exercicio-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: var(--cinzaCard);
+    border: 1px solid var(--cinzaBorda);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.exercicio-card:hover {
+    border-color: var(--redVibrante);
+    transform: translateY(-3px);
+}
+
+/* Card marcado (checkbox selecionado) */
+.exercicio-card:has(.exercicio-checkbox:checked) {
+    border-color: var(--redVibrante);
+    background-color: rgba(255, 51, 51, 0.08);
+}
+
+.exercicio-img {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid var(--cinzaBorda);
+}
+
+.exercicio-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.exercicio-info .exercicio-nome {
+    color: var(--offWhite);
+    font-weight: 700;
+    font-size: 0.94rem;
+}
+
+.exercicio-info .exercicio-detalhe {
+    color: #999;
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+
+/* Selo de "check" que aparece no canto quando o exercício está marcado */
+.exercicio-check {
+    display: none;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--redVibrante);
+    color: var(--offWhite);
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+}
+
+.exercicio-card:has(.exercicio-checkbox:checked) .exercicio-check {
+    display: flex;
+}
+
+/* ===== Barra e botão de salvar ===== */
+
+.salvar-treino-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.btn-salvar-treino {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--redVibrante);
+    color: var(--offWhite);
+    border: none;
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-salvar-treino:hover {
+    background-color: var(--redEscuro);
+    transform: translateY(-2px);
+}
+
+.btn-salvar-treino i {
+    font-size: 1.05rem;
+}
+
+/* ===== Responsividade ===== */
+
+@media (max-width: 768px) {
+    .dias-container {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .dia-selector,
+    .musculo-selector {
+        justify-content: center;
+    }
+
+    .salvar-treino-bar {
+        justify-content: center;
+    }
 }
 
 
@@ -181,3 +520,67 @@ a {
     }
 }
  
+
+
+.toast-salvo {
+    position: fixed;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #1c1c1c 0%, #141414 100%);
+    border: 1px solid var(--Verdesucesso);
+    border-radius: 12px;
+    padding: 14px 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: bottom 0.35s ease, opacity 0.35s ease;
+    z-index: 1000;
+}
+ 
+.toast-salvo-visivel {
+    bottom: 30px;
+    opacity: 1;
+}
+ 
+.toast-salvo-icone {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background-color: rgba(39, 174, 96, 0.15);
+    color: var(--Verdesucesso);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+ 
+.toast-salvo-texto {
+    display: flex;
+    flex-direction: column;
+}
+ 
+.toast-salvo-titulo {
+    color: var(--offWhite);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+ 
+.toast-salvo-sub {
+    color: #a3a3a3;
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+ 
+@media (max-width: 576px) {
+    .toast-salvo {
+        left: 16px;
+        right: 16px;
+        transform: none;
+        width: auto;
+    }
+}
