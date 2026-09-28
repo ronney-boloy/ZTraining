@@ -93,7 +93,7 @@ header {
 }
 
 .form-header{
-    margin-bottom: 3rem;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -102,13 +102,18 @@ header {
 
 .form-header h3{
     color: var(--pretoPrincipal);
-    font-size: 1.3rem;
+    font-size: 1.5rem;
+}
+
+ h1 {
+    font-size: 1.5rem;
 }
 
 .login-button{
     display: flex;
     align-items: center;
 }
+
 
 .login-button button{
     border: none;
@@ -166,7 +171,6 @@ header {
 
 .continue-button button{
     width: 100%;
-    margin-top: 1.0rem;
     border: none;
     background-color: var(--redVibrante);
     padding: 0.62rem;
@@ -187,6 +191,37 @@ header {
     color: var(--offWhite);
 }
 
+
+
+.cadastro-button{
+    border:   2px solid var(--redVibrante);
+    margin-top: 15%;
+    padding: 0.5rem 0.9rem;
+    text-align: center;
+    width: 60%;
+    border-radius: 8px;
+    transition: all ease-in  0.3s;
+    font-weight: 600;
+    height: auto;
+    font-size: 0.9rem;
+    line-height: 1rem;
+    box-shadow: 0px 4px 3px var(--redVibrante);
+    }
+
+.cadastro-button a {
+    color: var(--redVibrante);
+    text-decoration: none;
+    
+}
+
+
+.cadastro-button:hover {
+   transform: scale(1.05);
+}
+
+a:hover {
+   transform: scale(1.05);
+}
 
 footer {
   flex-shrink: 0;

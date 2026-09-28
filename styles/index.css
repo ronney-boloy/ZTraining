@@ -362,21 +362,7 @@ header {
 /* ================================================
    Sessão das Funcionalidades
    ================================================ */
-/* Titulo
-subtitulo
-os dois cards um ao lado do outro
 
-Os cards vai fica 100 para 2( pega 2% para cada de margem para ver como fica e se não estiver muito apertado 
-titulo ocupa a parte de um todo na parte de cima
-subtitulo fica menor abaixo, tambem ocupando o espaço de um "todo"
-Essa divisão fica como 6-6 no bootstrap
-
-Aproveita e o título e subtítulo não fica se movendo, fica travado, precisa arrumar isso em ambas as situações, tanto pro mobile quando para notebook
-
-colocar essa parte na de responsividade para não mudar todo? ou deixa as duas versões iguais,tanto para computador como para mobile
-
-VERIFICAR: a linha vermelha que se divide e fica branca
-*/
 
 .functions-title {
   text-align: center;
@@ -404,6 +390,28 @@ VERIFICAR: a linha vermelha que se divide e fica branca
   padding: 60px 0 90px;
   box-shadow: 10px 2px 15px var(--redVibrante);
   background-color: var(--pretoPrincipal);
+}
+
+.functions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px 20px;
+  box-shadow: 10px 2px 15px var(--redVibrante);
+  background-color: var(--pretoPrincipal);
+}
+
+.functions-header {
+  flex: 1;
+  max-width: 400px; /* Evita que o texto estique demais */
+  text-align: left;
+}
+
+.container-functions {
+  flex: 2;
+  width: 100%;
 }
 
 .container-functions {
@@ -557,54 +565,78 @@ VERIFICAR: a linha vermelha que se divide e fica branca
 
 /* Responsividade da sessão de funcionalidades */
 
-@media (max-width: 991px) {
-  .functions-title {
-    font-size: 1.9rem;
-  }
-
-  .card-bodyf {
-    padding: 22px 18px;
-  }
+.functions {
+  background-color: var(--pretoPrincipal, #0a0a0a); /* Garante que o fundo seja preto */
+  padding: 60px 0;
+  color: #ffffff;
 }
 
-@media (max-width: 575px) {
+.functions-wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.functions-header {
+  flex: 0 0 35%; 
+  display: flex;
+  flex-direction: column; 
+  text-align: left;
+}
+
+.functions-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.functions-subtitle {
+  font-size: 1.1rem;
+  color: #cccccc;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Lado Direito (Carrossel) no Desktop */
+.container-functions {
+  flex: 0 0 60%; 
+  width: 100%;
+}
+
+
+/* ================================================
+   Responsividade
+   ================================================ */
+
+@media (max-width: 991px) {
+  .functions-wrapper {
+    flex-direction: column; /* Muda o fluxo para vertical (Texto em cima, Cards em baixo) */
+    text-align: center;
+  }
+
+  .functions-header {
+    flex: 100%;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
   .functions-title {
-    font-size: 1.6rem;
-    padding-top: 40px;
+    font-size: 1.8rem;
   }
 
   .functions-subtitle {
-    font-size: .85rem;
+    font-size: 0.95rem;
   }
 
-  .functions {
-    margin-top: 25px;
-    padding: 25px 0 50px;
+  .container-functions {
+    flex: 100%;
+    width: 100%;
   }
-
-  .card-bodyf {
-    padding: 20px 18px;
-  }
-
-  .card-bodyf .card-title {
-    font-size: 1.05rem;
-  }
-
-  .carousel-control-prev,
-  .carousel-control-next {
-    width: 8%;
-  }
-
-   .col-md-4.personalizado {
-        width: 100%;
-        padding: 10px 20px;
-        margin: 0;
-    }
-
-    .card-personalizado {
-        width: 100%;
-        max-width: 350px;
-    }
 }
 
 
@@ -673,3 +705,5 @@ VERIFICAR: a linha vermelha que se divide e fica branca
     font-size: 1.8rem;
   }
 }
+
+

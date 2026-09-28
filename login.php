@@ -67,7 +67,7 @@ unset($_SESSION['old']); // limpa depois de usar
                 <div class="form-header">
                     <div class="titulo">
                         <h1>Login</h1>
-                        <p class="subtitulo">Continue a sua verdadeira evolução com a ZTraining</p>
+                        <p class="subtitulo">Continue a sua verdadeira evolução com a ZTraining</p>     
                     </div> <!--fecha div titulo -->
                 </div> <!--fecha div form-header -->
 
@@ -94,7 +94,9 @@ unset($_SESSION['old']); // limpa depois de usar
                 <div class="continue-button">
                     <button type="submit">Entrar</button>
                 </div>
-                <p>Não tem uma conta? <a href="selecao.php">Se Cadastre! </a></p>
+             <div class="cadastro-button">
+                <a  href="selecao.php"> <p>Não tem uma conta? Se Cadastre</p></a>
+            </div>
             </form>
         </div> <!--fecha div formulario -->
 

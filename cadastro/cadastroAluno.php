@@ -113,9 +113,9 @@ unset($_SESSION['old']); // limpa depois de usar
                     <div class="input-box">
                         <label>Sexo:</label>
                         <div class="input-icon-wrap">
-                            <i class="ti ti-gender-bigender"></i>
-                           <select name="sexo" id="">
-                              <option value="">Selecione:</option>
+                        
+                           <select name="sexo" id="" class="select-al" required>
+                              <option  value="">Selecione:</option>
                               <option value="M">Masculino</option>
                               <option value="F">Feminino</option>
                            </select>
@@ -125,11 +125,10 @@ unset($_SESSION['old']); // limpa depois de usar
                     <div class="input-box">
                         <label>Quer utilizar a plataforma de forma indepedente ou com acompanhamento de um personal?:</label>
                         <div class="input-icon-wrap">
-                            <i class="ti ti-gender-bigender"></i>
-                           <select name="acompanhamento" id="acompanhamento">
-                            <option value="">Selecione:</option>
-                              <option value="Independente">Treinar de forma independente</option>
-                              <option value="Personal">Quero acompanhamento de um personal</option>
+                           <select name="acompanhamento" id="acompanhamento" class="select-al" required>
+                            <option class="op" value="">Selecione:</option>
+                              <option class="op" value="Independente">Treinar de forma independente</option>
+                              <option class="op" value="Personal">Quero acompanhamento de um personal</option>
                            </select>
                         </div>
                     </div>

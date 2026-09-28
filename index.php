@@ -122,132 +122,136 @@ include_once '_inc/base.php';
 
     
 
-    <section class="functions">
-
-    <h3 class="functions-title">O que podemos oferecer?</h3>
-    <p class="functions-subtitle">Tudo que você precisa para treinar com estratégia, em um só lugar.</p>
-        <div class="container-functions">
-
-            <div id="carouselExampleFade" class="carousel slide carousel-fade">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-
-                        <div class="row"> <!------CORPO DO 1° E 2° CARD----------->
-
-                            <div class="col-sm-6 mb-3 mb-sm-0">
-                                <div class="card-functions">
-                                    <div class="card-bodyf">
-                                        <div class="simbolo">
-                                            <i class="ti ti-adjustments-bolt"></i>
-                                        </div>
-                                        <h5 class="card-title">Treino sob medida para você</h5>
-                                        <hr class="hr-card">
-                                        <p class="card-text">Diga seu objetivo: emagrecer, ganhar massa ou aumentar
-                                            força e receba um treino gerado especificamente para as suas caracteristicas e metas.
-                                        <p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-sm-6">
-                                <div class="card-functions">
-                                    <div class="card-bodyf">
-                                        <div class="simbolo">
-                                            <i class="ti ti-calendar-week"></i>
-                                        </div>
-                                        <h5 class="card-title">Agenda semanal inteligente</h5>
-                                        <hr class="hr-card">
-                                        <p class="card-text"> Deixe o sistema montar sua semana de treinos de forma
-                                            equilibrada, respeitando o seu corpo para um melhor desempenho e bem estar.
-                                        <p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="carousel-item">
-                        <div class="row"> <!------CORPO DO 3° E 4° CARD----------->
-
-                            <div class="col-sm-6 mb-3 mb-sm-0">
-                                <div class="card-functions">
-                                    <div class="card-bodyf">
-                                        <div class="simbolo">
-                                            <i class="ti ti-trophy"></i>
-                                        </div>
-                                        <h5 class="card-title">Seus recordes sempre visíveis</h5>
-                                        <hr class="hr-card">
-                                        <p class="card-text">Acompanhe o maior peso que você já levantou em cada
-                                            exercício e veja o volume total acumulado ao longo dos seus treinos.
-                                        </p>
-
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-sm-6">
-                                <div class="card-functions">
-                                    <div class="card-bodyf">
-                                        <div class="simbolo">
-                                            <i class="ti ti-history"></i>
-                                        </div>
-                                        <h5 class="card-title">Histórico completo de treinos</h5>
-                                        <hr class="hr-card">
-                                        <p class="card-text">Revise detalhadamente tudo o que você já fez: séries,
-                                            repetições, pesos e tempo. Cada treino concluído fica salvo para a sua análise.</p>
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+     <section class="functions">
+         <div class="container">
+             <div class="functions-wrapper">
 
 
-                    <div class="carousel-item">
-                        <div class="row"> <!------CORPO DO 5° E 6° CARD----------->
+                 <div class="functions-header">
+                     <h3 class="functions-title">O que podemos oferecer?</h3>
+                     <p class="functions-subtitle">Tudo que você precisa para treinar com estratégia, em um só lugar.</p>
+                 </div>
 
-                            <div class="col-sm-6 mb-3 mb-sm-0">
-                                <div class="card-functions">
-                                    <div class="card-bodyf">
-                                        <div class="simbolo">
-                                            <i class="ti ti-barbell"></i>
-                                        </div>
-                                        <h5 class="card-title">Catálogo de exercícios</h5>
-                                        <hr class="hr-card">
-                                        <p class="card-text"> Visualize uma grandde variedade de exercícios, com instruções detalhadas e imagens ilustrativas para garantir a execução correta e segura de cada movimento.
-                                      </p>
-                                    </div>
-                                </div>
-                            </div>
 
-                            <div class="col-sm-6">
-                                <div class="card-functions">
-                                    <div class="card-bodyf">
-                                        <div class="simbolo">
-                                            <i class="ti ti-device-mobile"></i>
-                                        </div>
-                                        <h5 class="card-title"> Plataforma Simples e Intuitiva</h5>
-                                        <hr class="hr-card">
-                                        <p class="card-text"> Interface desenvolvida para ser simples de se usarr e intuitiva, atendendo
-                                            desde iniciantes até atletas mais experientes que desejam evoluir.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                 <div class="container-functions">
+                     <div id="carouselExampleFade" class="carousel slide carousel-fade">
+                         <div class="carousel-inner">
 
-                <!----Indicadores de slides----->
+                             <div class="carousel-item active">
+                                 <div class="row">
+                                     <div class="col-sm-6 mb-3 mb-sm-0">
+                                         <div class="card-functions">
+                                             <div class="card-bodyf">
+                                                 <div class="simbolo">
+                                                     <i class="ti ti-adjustments-bolt"></i>
+                                                 </div>
+                                                 <h5 class="card-title">Treino sob medida para você</h5>
+                                                 <hr class="hr-card">
+                                                 <p class="card-text">Diga seu objetivo: emagrecer, ganhar massa ou aumentar força e receba um treino gerado especificamente para as suas caracteristicas e metas.</p>
+                                             </div>
+                                         </div>
+                                     </div>
 
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="0" class="active"
-                        aria-current="true" aria-label="Slide 1"></button>
-                    <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="1"
-                        aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="2"
-                        aria-label="Slide 3"></button>
-                </div>
+                                     <div class="col-sm-6">
+                                         <div class="card-functions">
+                                             <div class="card-bodyf">
+                                                 <div class="simbolo">
+                                                     <i class="ti ti-calendar-week"></i>
+                                                 </div>
+                                                 <h5 class="card-title">Agenda semanal inteligente</h5>
+                                                 <hr class="hr-card">
+                                                 <p class="card-text">Deixe o sistema montar sua semana de treinos de forma equilibrada, respeitando o seu corpo para um melhor desempenho e bem estar.</p>
+                                             </div>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+
+                             <div class="carousel-item">
+                                 <div class="row">
+                                     <div class="col-sm-6 mb-3 mb-sm-0">
+                                         <div class="card-functions">
+                                             <div class="card-bodyf">
+                                                 <div class="simbolo">
+                                                     <i class="ti ti-trophy"></i>
+                                                 </div>
+                                                 <h5 class="card-title">Seus recordes sempre visíveis</h5>
+                                                 <hr class="hr-card">
+                                                 <p class="card-text">Acompanhe o maior peso que você já levantou em cada exercício e veja o volume total acumulado ao longo dos seus treinos.</p>
+                                             </div>
+                                         </div>
+                                     </div>
+
+                                     <div class="col-sm-6">
+                                         <div class="card-functions">
+                                             <div class="card-bodyf">
+                                                 <div class="simbolo">
+                                                     <i class="ti ti-history"></i>
+                                                 </div>
+                                                 <h5 class="card-title">Histórico completo de treinos</h5>
+                                                 <hr class="hr-card">
+                                                 <p class="card-text">Revise detalhadamente tudo o que você já fez: séries, repetições, pesos e tempo. Cada treino concluído fica salvo para a sua análise.</p>
+                                             </div>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+
+                             <div class="carousel-item">
+                                 <div class="row">
+                                     <div class="col-sm-6 mb-3 mb-sm-0">
+                                         <div class="card-functions">
+                                             <div class="card-bodyf">
+                                                 <div class="simbolo">
+                                                     <i class="ti ti-barbell"></i>
+                                                 </div>
+                                                 <h5 class="card-title">Catálogo de exercícios</h5>
+                                                 <hr class="hr-card">
+                                                 <p class="card-text">Visualize uma grande variedade de exercícios, com instruções detalhadas e imagens ilustrativas para garantir a execução correta e segura de cada movimento.</p>
+                                             </div>
+                                         </div>
+                                     </div>
+
+                                     <div class="col-sm-6">
+                                         <div class="card-functions">
+                                             <div class="card-bodyf">
+                                                 <div class="simbolo">
+                                                     <i class="ti ti-device-mobile"></i>
+                                                 </div>
+                                                 <h5 class="card-title">Plataforma Simples e Intuitiva</h5>
+                                                 <hr class="hr-card">
+                                                 <p class="card-text">Interface desenvolvida para ser simples de usar e intuitiva, atendendo desde iniciantes até atletas mais experientes que desejam evoluir.</p>
+                                             </div>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+
+                         </div>
+
+                         <!-- Indicadores de slides -->
+                         <div class="carousel-indicators">
+                             <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                             <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                             <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                         </div>
+
+                         <!-- Controles do carrossel -->
+                         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+                             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                             <span class="visually-hidden">Previous</span>
+                         </button>
+                         <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+                             <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                             <span class="visually-hidden">Next</span>
+                         </button>
+
+                     </div>
+                 </div>
+
+             </div>
+         </div>
+     </section>
 
                 <!----Animação de controle do carrousel--->
 

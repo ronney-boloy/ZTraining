@@ -59,7 +59,7 @@ $usuario = $_SESSION['usuario'] ?? null;
                     Aluno(a) 
                 </p>
 
-                <a href="<?=BASE_URL?>/index.php" class="btn-comecar-nav">Sair</a>
+                <a href="<?=BASE_URL?>/logout.php" class="btn-comecar-nav">Sair</a>
             </div>
          </ul>
 
