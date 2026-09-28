@@ -6,7 +6,9 @@
  <!-- -------------------------------------footer------------------------------------------->
 
     <footer>
-        <div class="footer-wrapper">
+        <div class="footer-wrapper" data-aos="fade-right"
+     data-aos-offset="300"
+     data-aos-easing="ease-in-sine">
 
             <div class="footer-brand">
                 <div class="logo">Z<span>Training</span></div>
@@ -47,3 +49,4 @@
         </div>
     </footer>
 
+    <script src="../js/script.js"> </script>

@@ -1,2 +1,2 @@
 # zt
-Projeto Integrador de Desenvolvimento de SIstemas ETEC 2026
+Projeto Integrador de Desenvolvimento de Sistemas ETEC 2026

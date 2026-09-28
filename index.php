@@ -20,6 +20,8 @@ include_once '_inc/base.php';
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <!----FONT DE ICONES TABLER ICONS----->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <!------Biblioteca AOS JS para animações----->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <title>ZTraining</title>
 
   
@@ -32,7 +34,7 @@ include_once '_inc/base.php';
  
     <!-- ----------------------------BANNER---------------------------------------------->
 
-    <div class="banner">
+    <div class="banner" data-aos = "zoom-out-right" data-aos-duration = 2000>
         <div class=blc>
             <div class="texto-banner">
                 <h1>Transforme seu corpo. <br> Eleve sua mente</h1>
@@ -44,14 +46,14 @@ include_once '_inc/base.php';
 
 
     <!-----------SESSÃO DE EXPLICAÇAO SOBRE O SITE--------------------------->
-    <div class="container-sobre">
+    <div class="container-sobre" data-aos="fade-up" data-aos-duration = 2000>
         <h3 class="title-one">Sem <span class="destaque">desculpas</span>. Só <span class="destaque">resultados</span>!
         </h3>
         <div class="container">
             <div class="titleSobre">
                 <h4>Evolua com estratégia e atinje seus resultados de maneira eficiente!</ <h4>
             </div>
-            <div class="textSobre">
+            <div class="textSobre" data-aos="fade-left" data-aos-duration = 10000>
                 <p>Com nossa a tecnologia inteligente, você recebe treinos personalizados que se adaptam ao seu nível,
                     objetivos e rotina. Chega de perder tempo com planos genéricos. Resultados reais começam com
                     estratégia certa</p>
@@ -127,7 +129,7 @@ include_once '_inc/base.php';
              <div class="functions-wrapper">
 
 
-                 <div class="functions-header">
+                 <div class="functions-header" data-aos = "flip-left" data-aos-duration= 2000>
                      <h3 class="functions-title">O que podemos oferecer?</h3>
                      <p class="functions-subtitle">Tudo que você precisa para treinar com estratégia, em um só lugar.</p>
                  </div>
@@ -140,7 +142,7 @@ include_once '_inc/base.php';
                              <div class="carousel-item active">
                                  <div class="row">
                                      <div class="col-sm-6 mb-3 mb-sm-0">
-                                         <div class="card-functions">
+                                         <div class="card-functions" data-aos="zoom-in-right" data-aos-duration = 2000 data-aos-easing="linear">
                                              <div class="card-bodyf">
                                                  <div class="simbolo">
                                                      <i class="ti ti-adjustments-bolt"></i>
@@ -153,7 +155,7 @@ include_once '_inc/base.php';
                                      </div>
 
                                      <div class="col-sm-6">
-                                         <div class="card-functions">
+                                         <div class="card-functions" data-aos = "zoom-in-left" data-aos-duration = 2000 data-aos-easing="linear">
                                              <div class="card-bodyf">
                                                  <div class="simbolo">
                                                      <i class="ti ti-calendar-week"></i>
@@ -274,10 +276,10 @@ include_once '_inc/base.php';
 
        <!-----------------SESSÃO DE FRASE MOTIVACIONAL-->
     <section class="frase-motivacional">
-      <div class="frase-container">
+      <div class="frase-container" data-aos = "zoom-out" data-aos-duration="1000" >
         <i class="ti ti-quote"></i>
         <p class="frase-texto">Disciplina é a coragem de fazer o que precisa ser feito, mesmo quando a motivação falha.</p>
-        <span class="frase-autor"> Equipe ZTraining</span>
+        <span class="frase-autor" data-aos ="fade-up" data-aos-duration=4000> Equipe ZTraining</span>
       </div>
    </section>
 
@@ -291,6 +293,10 @@ include_once '_inc/base.php';
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
+      <!---Biblioteca JS para animações de Scrol--->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!----JS interno--->
+    <script src="js/script.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,1 @@
+AOS.init(); //Inicialização da biblioteca AOS
