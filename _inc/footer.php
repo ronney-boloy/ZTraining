@@ -6,9 +6,9 @@
  <!-- -------------------------------------footer------------------------------------------->
 
     <footer>
-        <div class="footer-wrapper" data-aos="fade-right"
-     data-aos-offset="300"
-     data-aos-easing="ease-in-sine">
+        <div class="footer-wrapper" data-aos="fade-right" data-aos ="ease-in-sine"
+         data-aos-anchor-placement="top-bottom">
+    
 
             <div class="footer-brand">
                 <div class="logo">Z<span>Training</span></div>

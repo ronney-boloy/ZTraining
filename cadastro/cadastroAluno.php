@@ -166,6 +166,8 @@ unset($_SESSION['old']); // limpa depois de usar
 </div>
 
     <?php include '../_inc/footer.php'?>
+
+    <script src="../js/script.js"> </script>
 </body>
 
 </html>

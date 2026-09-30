@@ -13,6 +13,8 @@
         rel="stylesheet">
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+        <!------Biblioteca AOS JS para animações----->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <title>ZTraining - Escolha seu perfil</title>
 </head>
@@ -39,11 +41,11 @@
             <div class="tipos-container">
 
                 <!-- USUÁRIO -->
-                <label class="tipo-card">
+                <label class="tipo-card" data-aos = "fade-right" data-aos-duration = 1000>
 
-                    <input type="radio" name="type" id="aluno">
+                    <input type="radio" name="type" id="aluno" onclick="enabledButton()">
 
-                    <div class="card-conteudo">
+                    <div class="card-conteudo" >
 
                         <div class="icone">
                             <i class="ti ti-user"></i>
@@ -68,9 +70,9 @@
 
 
                 <!-- PERSONAL -->
-                <label class="tipo-card">
+                <label class="tipo-card" data-aos ="fade-left" data-aos-duration= 1000>
 
-                    <input type="radio" name="type" id="personal">
+                    <input type="radio" name="type" id="personal" onclick="enabledButton()">
 
                     <div class="card-conteudo">
 
@@ -100,7 +102,7 @@
 
             <div class="avancar-container">
 
-                <button type="submit" id="btnAvancar" disabled onclick="redirecionar()">
+                <button type="submit" id="btnAvancar" disabled onclick="redirecionar(redirecionamentos)">
                     Avançar
                     <i class="ti ti-arrow-right"></i>
                 </button>
@@ -113,37 +115,11 @@
 
     <?php include '_inc/footer.php'; ?>
 
+      <!---Biblioteca JS para animações de Scrol--->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"> </script>
 
-    <script>
 
-        const selector = document.querySelectorAll('input[name="type"]');
-        const botao = document.getElementById('btnAvancar');
-
-    
-        //Codigo para habilitar o botão assim que uma opção for escolhid
-       selector.forEach(radio => {
-
-            radio.addEventListener('change', () => {
-
-                botao.disabled = false;
-
-             
-            });
-
-        });
-
-         function redirecionar() {
-
-                 const aluno = document.getElementById('aluno');
-                 const personal = document.getElementById('personal');
-         if(aluno.checked) {
-                    window.location.href = "cadastro/cadastroAluno.php";
-                } else if(personal.checked){
-                    window.location.href = "cadastro/cadastroPersonal.php";
-                }
-      }
-
-    </script>
 
 </body>
 
