@@ -50,7 +50,7 @@ unset($_SESSION['old']); // limpa depois de usar
     <div class="login-wrapper">
      <div class="seg-container">
         <div class="form-image">
-            <img src="images/academialocal.jpg" alt="Treino de perna ZTraining">
+            <img src="images/girl-boy.jpg" alt="Treino de perna ZTraining">
         </div> <!--fecha form-image -->
 
 
