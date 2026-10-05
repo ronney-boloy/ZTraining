@@ -22,10 +22,7 @@ include_once '_inc/base.php';
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     <!------Biblioteca AOS JS para animações----->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <title>ZTraining</title>
-
-  
-    
+    <title>ZTraining</title> 
 </head>
 
 <body>
@@ -34,7 +31,7 @@ include_once '_inc/base.php';
  
     <!-- ----------------------------BANNER---------------------------------------------->
 
-    <div class="banner" data-aos = "zoom-out-right" data-aos-duration = 2000>
+    <div class="banner">
         <div class=blc>
             <div class="texto-banner">
                 <h1>Transforme seu corpo. <br> Eleve sua mente</h1>
@@ -287,16 +284,16 @@ include_once '_inc/base.php';
 
    <?php include '_inc/footer.php'?>
 
-
-
+  <!---Biblioteca JS para animações de Scrol--->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!----Inicialização do AOS--->
+    <script>
+        AOS.init();
+    </script>
     <!---JavaScript do Bootstrap para algumas animações CSS-->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
-      <!---Biblioteca JS para animações de Scrol--->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!----JS interno--->
-    <script src="js/script.js"></script>
 </body>
 
 </html>

@@ -1,5 +1,3 @@
-AOS.init(); //Inicialização da biblioteca AOS
-
 //Habilitar botão quando uma opção for escolhida
 function enabledButton() {
    const seletor =  window.document.querySelectorAll('input[name="type"]')

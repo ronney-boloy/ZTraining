@@ -49,4 +49,4 @@
         </div>
     </footer>
 
-    <script src="../js/script.js"> </script>
+    <script> AOS.init(); </script>
