@@ -183,6 +183,7 @@ $divisoesValidas = $sqlDivisao->fetchAll(PDO::FETCH_COLUMN);
      //Enviando os dados para a tabela de relacionamento 
 
      $queryDias = $conn-> prepare ("INSERT INTO tblficha_dias (idFicha, idDias) VALUES (?, ?) ");
+           //Foreach para poder percorrer o array de dias e inseri-lo exatamente como o aluno escolheu no formulário
           foreach($dias as $idDia) {
               $queryDias -> execute([$idFicha, $idDia]);
           }
@@ -190,13 +191,21 @@ $divisoesValidas = $sqlDivisao->fetchAll(PDO::FETCH_COLUMN);
      //Envio de dados para a 2° tabela de relacionamento
      
      $queryDivisao = $conn->prepare("INSERT INTO tblAluno_Divisao (idAluno, idDivisao) VALUES (?,?)");
+            //Foreach seguindo a mesma lógica do anterior
           foreach($divisao as $idDivisao) {
               $queryDivisao->execute([$idAluno, $idDivisao]);
-          }
-         
+          }        
+     
+    $idAlunoDivisao = $conn->lastInsertId();    
+
+    //Chamada da stored procedure para aderir a divisão escolhida pelo aluno ao dia exato escolhido pelo mesmo
+    //Ex: Divisão ABC - 3 Dias de treino, dias escolhido: Seg, Qua, Sex, -> A = Seg, B = Qua, C = Sex
+      $storedProcedure = $conn->prepare("CALL gerarLetraDivisao(?,?)");
+      $storedProcedure ->execute([$idAlunoDivisao, $idFicha]);
 
 
-     $conn -> commit(); //Confima td que foi feito desde "begintransaction" salvando realmente no banco de dados
+
+      $conn -> commit(); //Confima td que foi feito desde "begintransaction" salvando realmente no banco de dados
 
      } catch(PDOException $e) {
         $conn-> rollBack(); //Desfaz tudo que foi feito em caso de erro 
