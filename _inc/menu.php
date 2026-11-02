@@ -30,11 +30,6 @@
 
         </div>
     </header>
-
-
-
-
-
     <script>
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.getElementById('navLinks');

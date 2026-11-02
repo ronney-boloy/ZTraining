@@ -44,7 +44,7 @@ if(!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 //Procura se existe usuario no banco de dados  com os dados fornecidos
 
-$query = $conn->prepare("SELECT idUsuarios, usuNome, usuEmail, usuSenha, usuData_Criacao, usuTipo FROM tblUsuarios WHERE usuEmail = ?");
+$query = $conn->prepare("SELECT idUsuarios, usuNome, usuEmail, usuSenha, usuData_Criacao, usuTipo, idValidar FROM tblUsuarios WHERE usuEmail = ?");
 
 //Executa a consulta procurando se há um email cadastrado com essas informações
 //a partir da variavel email
@@ -69,6 +69,13 @@ if(!password_verify($senha,$usuario['usuSenha'])) {
    die();
 }
 
+
+// Verifica se o e-mail foi validado
+if ((int)$usuario['idValidar'] !== 1) {
+    $_SESSION['usuario_verificacao'] = $usuario['idUsuarios'];
+    redirecionarComErro('verificacaoEmail.php', 'email_nao_validado');
+    die();
+}
 //Validando aluno
 //Buscaar aluno vinculado ao usuario
 
