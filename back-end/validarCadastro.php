@@ -174,7 +174,7 @@ Equipe ZTraining";
 
       // Envia o e-mail
       if (mail($to, $subject, $message)) {
-    redirecionarComSucesso('../../login.php', 'cadastro_ok');
+    redirecionarComSucesso('login.php', 'cadastro_ok');
     die();
 } else {
     redirecionarComErro('cadastroAluno.php', 'erro_email');

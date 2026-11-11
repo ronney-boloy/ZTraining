@@ -7,16 +7,19 @@
 //Verificando se existe na sessão a ficha e o usuario logados
 
 $idAluno = $_SESSION['usuario']['alunoID'];
+$idFicha = $_SESSION['ficha'];
 
-if(!$idAluno) {
+if(!$idAluno || !$idFicha) {
    redirecionarComErro('aluno/dashboard.php', 'login_naoidentificado');
    die();
 }
 
+
+
 //Selecionando ficha técnica vinculada ao aluno
 
 try {
-     $sql = "SELECT * FROM  tblFicha WHERE  idAluno = ? ORDER BY idFicha DESC LIMIT  1 ";
+     $sql = "SELECT * FROM  tblFicha WHERE  idAluno = ? AND idFicha = ? ORDER BY idFicha DESC LIMIT  1 ";
      $stmt = $conn ->prepare($sql);
      $stmt -> execute([$idAluno]);
 
@@ -39,17 +42,35 @@ try {
       $stmtDivisao = $conn->prepare($sqlDivisao);
       $stmtDivisao -> execute([$idAluno]);
       
-      $divisao = $stmtDivisao->fetch(PDO::FETCH_ASSOC);
+      $divisao = $stmtDivisao->fetch(PDO::FETCH_COLUMN, 3);
 
            if(!$divisao) {
             redirecionarComErro('aluno/dashboard.php', 'divisao_detreino_naoencontrada');
             die();
            }
 
-      //Buscar dias selecionado na ficha em que ele irá treinar 
+      //Buscar dias selecionado na ficha em que ele irá treinar e letra 
       
+      $sqlDias = "SELECT ad.idDias, ad.letra. ad.idAlunoDivisaoDia
+                  FROM tblAluno_divisao_dias ad
+                  INNER JOIN tblDias d ON ad.idDias = d.iDias
+                  WHERE id_Divisao_Aluno = ?";
+
+       $stmtDias = $conn->prepare($sqlDias);
+       $stmtDias -> execute([$idAluno]);      
+       
+       $diasTreino = $stmtDias->fetchAll(PDO::FETCH_ASSOC);
 
 
+       $diasSemana = [
+         1 => 'Seg',
+         2 => 'Ter',
+         3 => 'Qua',
+         4 => 'Qui',
+         5 => 'Sex',
+         6 => 'Sáb',
+         7 => 'Dom',
+       ]; 
            
 } catch(PDOException $e) {
      error_log("Erro ao buscar a ficha" . $e->getMessage());
@@ -133,26 +154,18 @@ try {
         <p>Selecione o dia, o músculo e marque os exercícios que quer treinar</p>
     </div>
 
-    <!-- Seletor dos dias A / B / C -->
+    <!-- Seletor dos dias----->
     <div class="dia-selector">
-        <input type="radio" name="dia" id="dia-a" class="dia-radio-input" checked>
-        <label for="dia-a" class="dia-btn">
-            <span class="dia-letra">A</span>
-            <span class="dia-data">Seg</span>
-        </label>
-
-        <input type="radio" name="dia" id="dia-b" class="dia-radio-input">
-        <label for="dia-b" class="dia-btn">
-            <span class="dia-letra">B</span>
-            <span class="dia-data">Qua</span>
-        </label>
-
-        <input type="radio" name="dia" id="dia-c" class="dia-radio-input">
-        <label for="dia-c" class="dia-btn">
-            <span class="dia-letra">C</span>
-            <span class="dia-data">Sex</span>
-        </label>
-
+     <?php foreach ($diasTreino as $i => $dia): 
+      //ID unico para cada input de dia, baseado no idAlunoDivisaoDia, pois cada dia tem um id unico no banco de dados
+        $id = 'dia-' . (int)$dia['idAlunoDivisaoDia']; ?>
+            <input type="radio" name="dia" id="<?= $id ?>" class="dia-radio-input"
+               value="<?= (int)$dia['idAlunoDivisaoDia'] ?>" <?= $i === 0 ? 'checked' : '' ?>>
+                 <label for="<?= $id ?>" class="dia-btn">
+                   <span class="dia-letra"><?= htmlspecialchars($dia['letra']) ?></span>
+                   <span class="dia-data"><?= $diasSemana[$dia['idDias']] ?? '?' ?></span>
+                </label>
+      <?php endforeach; ?>
     </div>
 
     <!-- ============ PAINEL DIA A ============ -->
