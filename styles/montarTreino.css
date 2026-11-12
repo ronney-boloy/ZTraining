@@ -196,13 +196,14 @@ a {
 .dias-container {
     display: flex;
     flex-direction: column;
-    padding: 24px 28px;
+    padding: 14px 38px;
     background: linear-gradient(135deg, #1c1c1c 0%, #141414 100%);
     border: 1px solid var(--redSangue);
     width: 70%;
     border-radius: 12px;
-    margin-top: 5%;
+   margin-top: 5px;
     margin-bottom: 5%;
+    margin: 0 auto;
 }
 
 .dias-header {
@@ -287,9 +288,7 @@ a {
     margin-top: 22px;
 }
 
-.dias-container:has(#dia-a:checked) #painel-dia-a,
-.dias-container:has(#dia-b:checked) #painel-dia-b,
-.dias-container:has(#dia-c:checked) #painel-dia-c {
+.dia-painel.ativo {
     display: block;
 }
 
@@ -348,26 +347,7 @@ a {
     display: none;
 }
 
-.dia-painel:has(#musculo-a-peito:checked) #ex-a-peito,
-.dia-painel:has(#musculo-a-costas:checked) #ex-a-costas,
-.dia-painel:has(#musculo-a-ombro:checked) #ex-a-ombro,
-.dia-painel:has(#musculo-a-perna:checked) #ex-a-perna,
-.dia-painel:has(#musculo-a-braco:checked) #ex-a-braco,
-.dia-painel:has(#musculo-a-abdomen:checked) #ex-a-abdomen,
-.dia-painel:has(#musculo-b-peito:checked) #ex-b-peito,
-.dia-painel:has(#musculo-b-costas:checked) #ex-b-costas,
-.dia-painel:has(#musculo-b-ombro:checked) #ex-b-ombro,
-.dia-painel:has(#musculo-b-perna:checked) #ex-b-perna,
-.dia-painel:has(#musculo-b-braco:checked) #ex-b-braco,
-.dia-painel:has(#musculo-b-abdomen:checked) #ex-b-abdomen,
-.dia-painel:has(#musculo-c-peito:checked) #ex-c-peito,
-.dia-painel:has(#musculo-c-costas:checked) #ex-c-costas,
-.dia-painel:has(#musculo-c-ombro:checked) #ex-c-ombro,
-.dia-painel:has(#musculo-c-perna:checked) #ex-c-perna,
-.dia-painel:has(#musculo-c-braco:checked) #ex-c-braco,
-.dia-painel:has(#musculo-c-abdomen:checked) #ex-c-abdomen {
-    display: block;
-}
+
 
 .exercicios-grid {
     display: grid;

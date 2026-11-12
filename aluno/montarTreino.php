@@ -1,4 +1,8 @@
 <?php
+
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
   require_once __DIR__ . '/../_inc/config.php';
   require_once __DIR__ . '/../_conn/conect.php';
   require_once __DIR__ . '/../_inc/base.php';
@@ -7,9 +11,9 @@
 //Verificando se existe na sessão a ficha e o usuario logados
 
 $idAluno = $_SESSION['usuario']['alunoID'];
-$idFicha = $_SESSION['ficha'];
 
-if(!$idAluno || !$idFicha) {
+
+if(!$idAluno) {
    redirecionarComErro('aluno/dashboard.php', 'login_naoidentificado');
    die();
 }
@@ -19,7 +23,7 @@ if(!$idAluno || !$idFicha) {
 //Selecionando ficha técnica vinculada ao aluno
 
 try {
-     $sql = "SELECT * FROM  tblFicha WHERE  idAluno = ? AND idFicha = ? ORDER BY idFicha DESC LIMIT  1 ";
+     $sql = "SELECT * FROM  tblFicha WHERE  idAluno = ?  ORDER BY idFicha DESC LIMIT  1 ";
      $stmt = $conn ->prepare($sql);
      $stmt -> execute([$idAluno]);
 
@@ -34,33 +38,40 @@ try {
 
      //Buscar divisão do aluno
 
-      $sqlDivisao = "SELECT d.div_Nome
+      $sqlDivisao = "SELECT ad.idDivisao_Aluno, d.div_Nome
                   FROM tblAluno_Divisao ad
                   INNER JOIN tblDivisao d ON ad.idDivisao = d.idDivisao 
-                  WHERE idAluno = ?";
+                  WHERE ad.idAluno = ?";
 
       $stmtDivisao = $conn->prepare($sqlDivisao);
       $stmtDivisao -> execute([$idAluno]);
       
-      $divisao = $stmtDivisao->fetch(PDO::FETCH_COLUMN, 3);
+      $divisoesAluno = $stmtDivisao->fetchAll(PDO::FETCH_ASSOC); //Como o aluno pode ter várias divisões, vamos buscar todas e armazena-las.
 
-           if(!$divisao) {
+           if(!$divisoesAluno) {
             redirecionarComErro('aluno/dashboard.php', 'divisao_detreino_naoencontrada');
             die();
            }
 
+      $divisao = array_column($divisoesAluno, 'div_Nome');
+        //Guardo o id para procurar os dias de treino vinculados a essa divisão do aluno
+        //Tal aluno possue tal divisão e tal divisão posui tais dias
+      $idsVinculo = array_column($divisoesAluno, 'idDivisao_Aluno');    
+
       //Buscar dias selecionado na ficha em que ele irá treinar e letra 
       
-      $sqlDias = "SELECT ad.idDias, ad.letra. ad.idAlunoDivisaoDia
+      $placeholders = implode(',', array_fill(0, count($idsVinculo), '?'));
+
+      $sqlDias = "SELECT ad.idAlunoDivisaoDia, d.idDias, ad.letra
                   FROM tblAluno_divisao_dias ad
-                  INNER JOIN tblDias d ON ad.idDias = d.iDias
-                  WHERE id_Divisao_Aluno = ?";
+                  INNER JOIN tblDias d ON ad.idDias = d.idDias
+                  WHERE ad.idDivisao_Aluno IN ($placeholders)
+                  ORDER BY ad.letra ASC";
 
        $stmtDias = $conn->prepare($sqlDias);
-       $stmtDias -> execute([$idAluno]);      
+       $stmtDias -> execute($idsVinculo);      
        
        $diasTreino = $stmtDias->fetchAll(PDO::FETCH_ASSOC);
-
 
        $diasSemana = [
          1 => 'Seg',
@@ -71,6 +82,13 @@ try {
          6 => 'Sáb',
          7 => 'Dom',
        ]; 
+
+       //Buscar os musculos do banco
+
+       $sqlMusculos = "SELECT idMusculo, muscNome FROM tblMusculo ORDER BY muscNome ASC";
+       $stmtMusculos = $conn->prepare($sqlMusculos);
+       $stmtMusculos -> execute();
+       $musculos = $stmtMusculos->fetchAll(PDO::FETCH_ASSOC); 
            
 } catch(PDOException $e) {
      error_log("Erro ao buscar a ficha" . $e->getMessage());
@@ -115,35 +133,35 @@ try {
                <div class="container text-center">
                    <div class="row">
                         <div class="col">
-                          <span class = "ficha-label"> Objetivo: 
+                          <span class = "ficha-label"> Objetivo: </span>
                           <span class="ficha-dados">  <?=htmlspecialchars($ficha['ficObjetivo'])?> </span>
                         </div>
                        <div class="col">
-                             <span class = "ficha-label"> Nivel: 
+                             <span class = "ficha-label"> Nivel: </span>
                              <span class="ficha-dados">  <?=htmlspecialchars($ficha['ficNivel'])?> </span>
                       </div>
                       <div class="col">
-                             <span class = "ficha-label"> Altura: 
+                             <span class = "ficha-label"> Altura: </span>
                              <span class="ficha-dados">  <?=htmlspecialchars($ficha['ficAltura'])?> cm </span>
                       </div>
                       <div class="col">
-                              <span class = "ficha-label"> Peso:
+                              <span class = "ficha-label"> Peso: </span>
                               <span class="ficha-dados">  <?=htmlspecialchars($ficha['ficPeso']) ?> kg </span>
                       </div>
                      <div class="col">
-                              <span class = "ficha-label"> Tempo de Treino:
+                              <span class = "ficha-label"> Tempo de Treino: </span>
                               <span class="ficha-dados">  <?=htmlspecialchars($ficha['ficTmpTreino'])?> min </span>
                      </div>
                      <div class="col">
-                              <span class = "ficha-label"> Divisão de Treino: 
-                              <span class="ficha-dados">  <?=htmlspecialchars($divisao['div_Nome'])?> </span>
+                              <span class = "ficha-label"> Divisão de Treino: </span>
+                              <span class="ficha-dados">  <?=htmlspecialchars (implode(', ', $divisao))?> </span>
                      </div>
                      <div class="col">
-                             <span class="ficha-label">  <a href="fichaTecnica.php">  Editar Ficha Técnica  </span> </a>
+                             <span class="ficha-label">  <a href="fichaTecnica.php">  Editar Ficha Técnica  </a> </span>
                      </div>
                  </div>
              </div>      
-   
+    </div>
 <div class="dias-container">
 
     <div class="dias-header">
@@ -151,7 +169,7 @@ try {
             <i class="ti ti-calendar-week"></i>
         </div>
         <h4>Dias de treino</h4>
-        <p>Selecione o dia, o músculo e marque os exercícios que quer treinar</p>
+        <p>Selecione o dia, o músculo e marque os exercícios</p>
     </div>
 
     <!-- Seletor dos dias----->
@@ -168,213 +186,33 @@ try {
       <?php endforeach; ?>
     </div>
 
-    <!-- ============ PAINEL DIA A ============ -->
-    <div class="dia-painel" id="painel-dia-a">
-        <p class="painel-titulo">Escolha o músculo &middot; Segunda-feira</p>
 
-        <div class="musculo-selector">
-            <input type="radio" name="musculo-a" id="musculo-a-peito" class="musculo-radio-input" checked>
-            <label for="musculo-a-peito" class="musculo-btn">Peito</label>
 
-            <input type="radio" name="musculo-a" id="musculo-a-costas" class="musculo-radio-input">
-            <label for="musculo-a-costas" class="musculo-btn">Costas</label>
-
-            <input type="radio" name="musculo-a" id="musculo-a-ombro" class="musculo-radio-input">
-            <label for="musculo-a-ombro" class="musculo-btn">Ombro</label>
-
-            <input type="radio" name="musculo-a" id="musculo-a-perna" class="musculo-radio-input">
-            <label for="musculo-a-perna" class="musculo-btn">Perna</label>
-
-            <input type="radio" name="musculo-a" id="musculo-a-braco" class="musculo-radio-input">
-            <label for="musculo-a-braco" class="musculo-btn">Braço</label>
-
-            <input type="radio" name="musculo-a" id="musculo-a-abdomen" class="musculo-radio-input">
-            <label for="musculo-a-abdomen" class="musculo-btn">Abdômen</label>
-
-        </div>
-
-        <!-- formulário de seleção de exercícios do dia A (pronto para futura integração com o backend) -->
-        <form class="form-treino-dia" id="form-dia-a">
-        <div class="exercicios-painel" id="ex-a-peito">
-            <div class="exercicios-grid">
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-peito-supino-reto" id="check-a-peito-supino-reto" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Supino+Reto" alt="Supino Reto" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Supino Reto</span>
-                        <span class="exercicio-detalhe">4 séries x 10 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-peito-supino-inclinado" id="check-a-peito-supino-inclinado" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Supino+Inclinado" alt="Supino Inclinado" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Supino Inclinado</span>
-                        <span class="exercicio-detalhe">3 séries x 12 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-peito-crucifixo" id="check-a-peito-crucifixo" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Crucifixo" alt="Crucifixo" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Crucifixo</span>
-                        <span class="exercicio-detalhe">3 séries x 12 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-peito-crossover" id="check-a-peito-crossover" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Crossover" alt="Crossover" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Crossover</span>
-                        <span class="exercicio-detalhe">3 séries x 15 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-            </div>
-        </div>
-
-        <div class="exercicios-painel" id="ex-a-costas">
-            <div class="exercicios-grid">
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-costas-puxada-frontal" id="check-a-costas-puxada-frontal" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Puxada+Frontal" alt="Puxada Frontal" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Puxada Frontal</span>
-                        <span class="exercicio-detalhe">4 séries x 10 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-costas-remada-curvada" id="check-a-costas-remada-curvada" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Remada+Curvada" alt="Remada Curvada" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Remada Curvada</span>
-                        <span class="exercicio-detalhe">4 séries x 10 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-costas-remada-baixa" id="check-a-costas-remada-baixa" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Remada+Baixa" alt="Remada Baixa" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Remada Baixa</span>
-                        <span class="exercicio-detalhe">3 séries x 12 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-            </div>
-        </div>
-
-        <div class="exercicios-painel" id="ex-a-ombro">
-            <div class="exercicios-grid">
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-ombro-desenvolvimento" id="check-a-ombro-desenvolvimento" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Desenvolvimento" alt="Desenvolvimento" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Desenvolvimento</span>
-                        <span class="exercicio-detalhe">4 séries x 10 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-ombro-elevacao-lateral" id="check-a-ombro-elevacao-lateral" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Elevação+Lateral" alt="Elevação Lateral" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Elevação Lateral</span>
-                        <span class="exercicio-detalhe">3 séries x 15 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-            </div>
-        </div>
-
-        <div class="exercicios-painel" id="ex-a-perna">
-            <div class="exercicios-grid">
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-perna-agachamento-livre" id="check-a-perna-agachamento-livre" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Agachamento+Livre" alt="Agachamento Livre" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Agachamento Livre</span>
-                        <span class="exercicio-detalhe">4 séries x 10 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-perna-leg-press" id="check-a-perna-leg-press" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Leg+Press" alt="Leg Press" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Leg Press</span>
-                        <span class="exercicio-detalhe">4 séries x 12 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-            </div>
-        </div>
-
-        <div class="exercicios-painel" id="ex-a-braco">
-            <div class="exercicios-grid">
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-braco-rosca-direta" id="check-a-braco-rosca-direta" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Rosca+Direta" alt="Rosca Direta" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Rosca Direta</span>
-                        <span class="exercicio-detalhe">3 séries x 12 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-braco-triceps-corda" id="check-a-braco-triceps-corda" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Tríceps+Corda" alt="Tríceps Corda" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Tríceps Corda</span>
-                        <span class="exercicio-detalhe">3 séries x 12 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-            </div>
-        </div>
-
-        <div class="exercicios-painel" id="ex-a-abdomen">
-            <div class="exercicios-grid">
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-abdomen-abdominal-supra" id="check-a-abdomen-abdominal-supra" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Abdominal+Supra" alt="Abdominal Supra" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Abdominal Supra</span>
-                        <span class="exercicio-detalhe">3 séries x 20 repetições</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-                <label class="exercicio-card">
-                    <input type="checkbox" name="exercicios_dia_a[]" value="a-abdomen-prancha" id="check-a-abdomen-prancha" class="exercicio-checkbox">
-                    <img src="https://placehold.co/72x72/111111/ff3333?text=Prancha" alt="Prancha" class="exercicio-img" loading="lazy">
-                    <div class="exercicio-info">
-                        <span class="exercicio-nome">Prancha</span>
-                        <span class="exercicio-detalhe">3 séries x 40 segundos</span>
-                    </div>
-                    <span class="exercicio-check"><i class="ti ti-check"></i></span>
-                </label>
-            </div>
-        </div>
-
-            <div class="salvar-treino-bar">
-                <button type="submit" class="btn-salvar-treino">
-                    <i class="ti ti-device-floppy"></i>
-                    Salvar treino de Segunda
-                </button>
-            </div>
-        </form>
-    </div>
-        </form>
+    <!--- Seletores de Músculos --->
+<?php foreach ($diasTreino as $i => $dia):
+        $idDia = (int) $dia['idAlunoDivisaoDia'];?>
+        <div class="dia-painel <?= $i === 0 ? 'ativo' : '' ?>" id="painel-dia-<?= $idDia ?>" data-dia="<?= $idDia ?>">
+            <p class="painel-titulo">Escolha o músculo &middot; Treino <?= htmlspecialchars($dia['letra']) ?>
+               (<?=  $diasSemana[$dia['idDias']] ?? '?' ?>)
+            </p>
+          <div class = "musculo-selector">  
+               <?php foreach ($musculos as $j => $musculo):
+                  $idMusc =  'musculo-' . $idDia . '-' . (int)$musculo['idMusculo'];  ?>
+                     <input type ="radio" name = "musculo-<?= $idDia  ?>"
+                     id = "<?= $idMusc ?>"
+                     class = "musculo-radio-input"
+                     value = "<?=(int) $musculo['idMusculo'] ?>"
+                     <?= $j == 0 ? 'checked' : '' ?>>
+                        <label for = "<?= $idMusc?>" class = "musculo-btn">
+                          <?=  htmlspecialchars($musculo['muscNome']) ?>
+                        </label>
+                 <?php endforeach;?>       
+          </div>  
+          <!----Entra aqui a listta de exercicios que irão aparecer---->          
     </div>
 
-</div>
-
-
-      </div>
+  <?php endforeach;?> 
+</div>   
     <?php include '../_inc/footer.php';?>
 
     <div class="toast-salvo" id="toastSalvo">
@@ -404,6 +242,26 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 1800);
         });
     });
+
+    //Código para a mudaança do painel
+
+    var dias = document.querySelectorAll('.dia-radio-input')
+
+           dias.forEach (function(radioDias) { //Percorre a classe a atribuii a função
+
+                radioDias.addEventListener('change', function() {
+                    //Escondendo os outros paineis
+                      document.querySelectorAll('.dia-painel').forEach(function(painel) {
+                        painel.classList.remove('ativo')
+                      })
+
+                    //Mostrando o painel escolhido correspondente  
+                    var painelEscolhido = window.document.getElementById('painel-dia-' + this.value)
+                       if(painelEscolhido) {
+                            painelEscolhido.classList.add('ativo')
+                       }
+                })
+         })
 });
 </script>
  
