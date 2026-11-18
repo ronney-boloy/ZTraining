@@ -1,0 +1,333 @@
+body {
+  font-family: 'Montserrat';
+  margin: 0;
+  padding: 0;
+}
+
+/* Paleta de Cores usadas no site */
+
+:root {
+  --pretoPrincipal: black;
+  --offWhite: rgb(255, 255, 242);
+  --redEscuro: #c0392b;
+  --redVibrante: #ff3333;
+  --redSangue: #e74c3c;
+  --Dourado: #D4AF37;
+  --AzulTech: #3B82F6;
+  --CinzaChumbo: #2B2B2B;
+  --Verdesucesso: #27AE60;
+  --LaranjaEnergia: #FF8C42;
+
+}
+
+header {
+  height: 80px;
+  width: 100%;
+  /* background-color: #E63946; */
+  background-color: var(--pretoPrincipal);
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+
+
+.ZT {
+  width: 200px;
+  height: 50px;
+  color: rgb(255, 255, 242);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 25px;
+}
+
+.ZT a {
+  color: var(--offWhite);
+  list-style: none;
+  text-decoration: none;
+}
+
+.banner-sobre {
+  height: 700px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background-color: var(--offWhite);
+  background-image: url(../images/Banner.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.blc {
+  background-color: rgba(255, 0, 0, 0.5);
+  width: 90%;
+  padding: 100px;
+  border-radius: 15px;
+  margin: 0%;
+  transform: translate(0, -60%);
+}
+
+
+.texto-banner {
+  text-align: center;
+  color: var(--offWhite);
+  box-sizing: border-box;
+}
+
+
+.btnComecar {
+  background-color: var(--redVibrante);
+  list-style: none;
+  color: var(--offWhite);
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bolder;
+  transition: all 0.3 ease;
+  cursor: pointer;
+  display: inline-block;
+  /* Como o botão está como <a> então usei essa propriedade para poder add altura e largura no botão, <a> não aceitaa diretaamennte width e heigth */
+  padding: 8px 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
+}
+
+/* Animação CSS do botão */
+
+.btnComecar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  background-color: var(--redVibrante);
+}
+
+.btnComecar:active {
+  transform: scale(0.95);
+}
+
+
+
+/* Animação de pulso contínua (opcional) */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/*  animação de pulso */
+.btnComecar {
+  animation: pulse 2s infinite;
+}
+
+
+/*Responsividade da tela do banner para mobile */
+
+@media(max-width: 480px) {
+
+  .blc {
+    width: 85%;
+    /* Ajusta el ancho en móvil */
+    transform: translate(30%, -60%);
+    /* Menos desplazamiento en móvil */
+  }
+
+}
+
+/*Telas de celulares maiores*/
+
+@media(max-width:768px) {}
+
+/*Responsividade para tablet no banner */
+
+@media (min-width:769px) and (max-width:1024px) {}
+
+/* Estilização da area do sobre */
+
+.cards-sobre {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  background-color: var(--pretoPrincipal);
+}   
+.cards-sobre .card {
+  background-color: var(  --CinzaChumbo);
+  color: var(--offWhite);
+}   body {
+  font-family: 'Montserrat';
+  margin: 0;
+  padding: 0;
+}
+
+/* Paleta de Cores usadas no site */
+
+:root {
+  --pretoPrincipal: black;
+  --offWhite: rgb(255, 255, 242);
+  --redEscuro: #c0392b;
+  --redVibrante: #ff3333;
+  --redSangue: #e74c3c;
+  --Dourado: #D4AF37;
+  --AzulTech: #3B82F6;
+  --CinzaChumbo: #2B2B2B;
+  --Verdesucesso: #27AE60;
+  --LaranjaEnergia: #FF8C42;
+
+}
+
+header {
+  height: 80px;
+  width: 100%;
+  /* background-color: #E63946; */
+  background-color: var(--pretoPrincipal);
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+
+
+.ZT {
+  width: 200px;
+  height: 50px;
+  color: rgb(255, 255, 242);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 25px;
+}
+
+.ZT a {
+  color: var(--offWhite);
+  list-style: none;
+  text-decoration: none;
+}
+
+.banner-sobre {
+  height: 700px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background-color: var(--offWhite);
+  background-image: url(../images/Banner.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.blc {
+  background-color: rgba(255, 0, 0, 0.5);
+  width: 90%;
+  padding: 100px;
+  border-radius: 15px;
+  margin: 0%;
+  transform: translate(0, -60%);
+}
+
+
+.texto-banner {
+  text-align: center;
+  color: var(--offWhite);
+  box-sizing: border-box;
+}
+
+
+.btnComecar {
+  background-color: var(--redVibrante);
+  list-style: none;
+  color: var(--offWhite);
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bolder;
+  transition: all 0.3 ease;
+  cursor: pointer;
+  display: inline-block;
+  /* Como o botão está como <a> então usei essa        propriedade para poder add altura e largura no botão, <a> não aceitaa diretaamennte width e heigth */
+  padding: 8px 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
+}
+
+/* Animação CSS do botão */
+
+.btnComecar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  background-color: var(--redVibrante);
+}
+
+.btnComecar:active {
+  transform: scale(0.95);
+}
+
+
+
+/* Animação de pulso contínua (opcional) */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/*  animação de pulso */
+.btnComecar {
+  animation: pulse 2s infinite;
+}
+
+
+/*Responsividade da tela do banner para mobile */
+
+@media(max-width: 480px) {
+
+  .blc {
+    width: 85%;
+    /* Ajusta el ancho en móvil */
+    transform: translate(30%, -60%);
+    /* Menos desplazamiento en móvil */
+  }
+
+}
+
+/*Telas de celulares maiores*/
+
+@media(max-width:768px) {}
+
+/*Responsividade para tablet no banner */
+
+@media (min-width:769px) and (max-width:1024px) {}
+
+/* Estilização da area do sobre */
+
+.cards-sobre {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  background-color: var(--pretoPrincipal);
+}   
+.cards-sobre .card {
+  background-color: var(  --CinzaChumbo);
+  color: var(--offWhite);
+}   

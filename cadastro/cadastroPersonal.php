@@ -102,7 +102,7 @@ unset($_SESSION['old']); // limpa depois de usar
                         <label>CPF:</label>
                         <div class="input-icon-wrap">
                             <i class="ti ti-calendar"></i>
-                            <input type="number" name="idade" value="<?= htmlspecialchars($old['idade'] ?? '') ?>" placeholder="" min="13" max="100" required>
+                            <input type="number" name="cpf" value="" placeholder="1829341291" required>
                         </div>
                     </div>
 
@@ -110,7 +110,7 @@ unset($_SESSION['old']); // limpa depois de usar
                         <label>CREF:</label>
                         <div class="input-icon-wrap">
                             <i class="ti ti-calendar"></i>
-                            <input type="number" name="idade" value="<?= htmlspecialchars($old['idade'] ?? '') ?>" placeholder="" min="13" max="100" required>
+                            <input type="number" name="cref" value="" placeholder="" min="13" max="100" required>
                         </div>
                     </div>
 
@@ -118,7 +118,7 @@ unset($_SESSION['old']); // limpa depois de usar
                         <label>Certificações:</label>
                         <div class="input-icon-wrap">
                             <i class="ti ti-calendar"></i>
-                            <input type="number" name="idade" value="<?= htmlspecialchars($old['idade'] ?? '') ?>" placeholder="" min="13" max="100" required>
+                            <input type="number" name="certificacoes" value="" placeholder="" min="13" max="100" required>
                         </div>
                     </div>
 
@@ -126,7 +126,7 @@ unset($_SESSION['old']); // limpa depois de usar
                         <label>Sua Area de especialidade:</label>
                         <div class="input-icon-wrap">
                             <i class="ti ti-calendar"></i>
-                            <input type="number" name="idade" value="<?= htmlspecialchars($old['idade'] ?? '') ?>" placeholder="" min="13" max="100" required>
+                            <input type="number" name="idade" value="" placeholder="" min="13" max="100" required>
                         </div>
                     </div>
 
