@@ -38,10 +38,50 @@ document.addEventListener('DOMContentLoaded', function () {
          })
 });
 
-//Função para enviar os músculos selecionado ao PHP para realizar a consulta sql e devolver o JSON
 
- async function enviarMusculos (musculos) {
-      const musculos = window.document.getElementsByName('musculo-') 
+//Detecta mudanças no dia
 
-      const response = await fetch()
- }
+   document.querySelectorAll('input[name="dia"]').forEach(dia => {
+
+   dia.addEventListener("change" , () =>  {
+       capturarSelecoes();
+   })
+})
+
+// Detecta mudanças nos músculos
+
+   document.querySelectorAll('.musculo-radio-input').forEach(musculo => {
+    
+
+   musculo.addEventListener("change" , () =>  {
+       console.log("Evento do músculo disparado")
+       capturarSelecoes();
+           //Local para chamar a função do fetch de enviarMusculos ao back-end
+   })
+})
+ 
+
+  //Função para  capturar os dias e musculos marcados
+  function capturarSelecoes() {
+
+    const diaSelecionado = document.querySelector('input[name="dia"]:checked');
+
+    if (!diaSelecionado) return;
+
+    const idDia = diaSelecionado.value; //Armazena o ID
+
+    console.log("ID do dia:", idDia);
+
+    const musculoSelecionado = document.querySelector(
+        `input[name="musculo-${idDia}"]:checked` //Variavel do idDia associa pois o nname do musculo nno html é montaddo dinamicaamente com 'musculo-15' OBS: (15 reepresentaa o idAlunoDivisaoDia)
+    );
+
+    if (!musculoSelecionado) return;
+
+    const idMusculo = musculoSelecionado.value;
+
+    console.log("ID do músculo:", idMusculo);
+}
+ 
+
+
