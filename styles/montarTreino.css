@@ -312,7 +312,7 @@ a {
     margin-bottom: 20px;
 }
 
-.musculo-radio-input {
+.musculo-checkbox-input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
@@ -335,7 +335,7 @@ a {
     color: var(--offWhite);
 }
 
-.musculo-radio-input:checked + .musculo-btn {
+.musculo-checkbox-input:checked + .musculo-btn {
     background-color: var(--Dourado);
     border-color: var(--Dourado);
     color: var(--pretoPrincipal);

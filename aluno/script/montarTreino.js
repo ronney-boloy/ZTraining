@@ -50,38 +50,57 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // Detecta mudanças nos músculos
 
-   document.querySelectorAll('.musculo-radio-input').forEach(musculo => {
+   document.querySelectorAll('.musculo-checkbox-input').forEach(musculo => {
     
 
    musculo.addEventListener("change" , () =>  {
-       console.log("Evento do músculo disparado")
        capturarSelecoes();
-           //Local para chamar a função do fetch de enviarMusculos ao back-end
    })
 })
+
+   //Envio de músculos ao PHP pela fetch API
  
+   const botao = document.getElementById('btnID')
+         botao.addEventListener("click", () => {
+              enviarMusculos()
+          })
 
   //Função para  capturar os dias e musculos marcados
   function capturarSelecoes() {
 
     const diaSelecionado = document.querySelector('input[name="dia"]:checked');
 
-    if (!diaSelecionado) return;
+    if (!diaSelecionado) return null;
 
-    const idDia = diaSelecionado.value; //Armazena o ID
+    const idDia = diaSelecionado.value; //Armazena o ID do dia
 
-    console.log("ID do dia:", idDia);
 
-    const musculoSelecionado = document.querySelector(
+    const musculosSelecionados = document.querySelectorAll(
         `input[name="musculo-${idDia}"]:checked` //Variavel do idDia associa pois o nname do musculo nno html é montaddo dinamicaamente com 'musculo-15' OBS: (15 reepresentaa o idAlunoDivisaoDia)
     );
 
-    if (!musculoSelecionado) return;
 
-    const idMusculo = musculoSelecionado.value;
+    const idsMusculo =  Array.from(musculosSelecionados).map(musculo  => Number(musculo.value))  //Transformaa  eem array para armazenar vários muscullos e extrai o valor(ID) com map convertendo o array de string para array de números(INT)  
 
-    console.log("ID do músculo:", idMusculo);
+    
+
+    console.log("ID do dia:", idDia);
+    console.log("ID do músculo:", idsMusculo);
+
+    return {idDia, idsMusculo}
 }
+
+  function enviarMusculos() {
+         const dados = capturarSelecoes()
+
+          if(!dados || dados.idsMusculo.length ===  0) {  //Verifica se selecionou pelo menos um musculo, como é um array se utiliza a propriedade .legth
+             alert("Selecione pelo menos um músculo")
+             return;
+          } 
+
+       console.log(dados.idDia)
+       console.log(dados.idsMusculo)     
+  }
  
 
 

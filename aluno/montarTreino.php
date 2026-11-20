@@ -198,16 +198,16 @@ try {
           <div class = "musculo-selector">  
                <?php foreach ($musculos as $j => $musculo):
                   $idMusc =  'musculo-' . $idDia . '-' . (int)$musculo['idMusculo'];  ?>
-                     <input type ="radio" name = "musculo-<?= $idDia  ?>"
+                     <input type ="checkbox" name = "musculo-<?= $idDia  ?>"
                      id = "<?= $idMusc ?>"
-                     class = "musculo-radio-input"
-                     value = "<?=(int) $musculo['idMusculo'] ?>"
-                     <?= $j == 0 ? 'checked' : '' ?>>
+                     class = "musculo-checkbox-input"
+                     value = "<?=(int) $musculo['idMusculo'] ?>">
                         <label for = "<?= $idMusc?>" class = "musculo-btn">
                           <?=  htmlspecialchars($musculo['muscNome']) ?>
                         </label>
                  <?php endforeach;?>       
           </div>  
+           <button class="btnMusculo" id="btnID">Buscar Exercicios</button>
           <!----Entra aqui a listta de exercicios que irão aparecer---->          
     </div>
 
