@@ -341,97 +341,148 @@ a {
     color: var(--pretoPrincipal);
 }
 
-/* ===== Painel de exercícios ===== */
-
-.exercicios-painel {
-    display: none;
-}
 
 
+/* ===== Botão de buscar exercícios ===== */
 
-.exercicios-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 14px;
-}
-
-/* ===== Card do exercício (agora é um <label> clicável com checkbox) ===== */
-
-.exercicio-checkbox {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.exercicio-card {
-    position: relative;
+.btnMusculo {
     display: flex;
     align-items: center;
-    gap: 14px;
-    background-color: var(--cinzaCard);
-    border: 1px solid var(--cinzaBorda);
-    border-radius: 12px;
-    padding: 12px 14px;
+    justify-content: center;
+    gap: 10px;
+    margin: 0  auto;
+    width: fit-content;
+    min-width: 190px;
+    padding: 12px 24px;
+    margin-top: 18px;
+    background: linear-gradient(135deg, var(--redVibrante), var(--redEscuro));
+    color: var(--offWhite);
+
+    border: 1px solid var(--redVibrante);
+    border-radius: 10px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
     cursor: pointer;
-    transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    transition: all 0.25s ease;
+}
+
+/* Efeito ao passar o mouse */
+.btnMusculo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(255, 51, 51, 0.2);
+}
+
+/* Efeito ao clicar */
+.btnMusculo:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Estado desabilitado durante a busca */
+.btnMusculo:disabled {
+    background: #555;
+    border-color: #555;
+    color: #bbb;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    opacity: 0.8;
+}
+
+/* Responsividade */
+@media (max-width: 576px) {
+    .btnMusculo {
+        width: 100%;
+    }
+}
+
+/* ===== Painel de exercícios ===== */
+
+/* ===== Área de exercícios ===== */
+
+.exercicios-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+/* ===== Card do exercício ===== */
+
+.exercicio-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    background: linear-gradient(145deg, #1c1c1c, #111);
+    border: 1px solid var(--cinzaBorda);
+    border-radius: 14px;
+
+    transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .exercicio-card:hover {
+    transform: translateY(-5px);
     border-color: var(--redVibrante);
-    transform: translateY(-3px);
 }
 
-/* Card marcado (checkbox selecionado) */
-.exercicio-card:has(.exercicio-checkbox:checked) {
-    border-color: var(--redVibrante);
-    background-color: rgba(255, 51, 51, 0.08);
-}
+/* ===== Imagem ===== */
 
 .exercicio-img {
-    width: 56px;
-    height: 56px;
-    min-width: 56px;
-    border-radius: 10px;
-    object-fit: cover;
-    border: 1px solid var(--cinzaBorda);
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    background-color: #fff;
+    padding: 8px;
 }
+
+/* ===== Informações ===== */
 
 .exercicio-info {
     display: flex;
     flex-direction: column;
+    gap: 9px;
+    padding: 18px;
 }
 
-.exercicio-info .exercicio-nome {
+.exercicio-info h5 {
     color: var(--offWhite);
+    font-size: 1rem;
     font-weight: 700;
-    font-size: 0.94rem;
+    margin: 0;
 }
 
-.exercicio-info .exercicio-detalhe {
-    color: #999;
+.exercicio-info p {
+    color: #aaa;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.exercicio-detalhe {
+    color: var(--Dourado);
     font-size: 0.8rem;
-    margin-top: 2px;
+    font-weight: 600;
 }
 
-/* Selo de "check" que aparece no canto quando o exercício está marcado */
-.exercicio-check {
-    display: none;
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background-color: var(--redVibrante);
-    color: var(--offWhite);
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
+/* ===== Responsividade ===== */
+
+@media (max-width: 576px) {
+    .exercicios-container {
+        grid-template-columns: 1fr;
+    }
+
+    .exercicio-img {
+        height: 180px;
+    }
 }
 
-.exercicio-card:has(.exercicio-checkbox:checked) .exercicio-check {
-    display: flex;
-}
+
 
 /* ===== Barra e botão de salvar ===== */
 

@@ -207,8 +207,14 @@ try {
                         </label>
                  <?php endforeach;?>       
           </div>  
-           <button class="btnMusculo" id="btnID">Buscar Exercicios</button>
-          <!----Entra aqui a listta de exercicios que irão aparecer---->          
+           <button type="button" class="btnMusculo">Buscar Exercicios</button>
+          <!----Entra aqui a listta de exercicios que irão aparecer---->         
+
+           <!-- Resultado da Fetch API -->
+        <div class="exercicios-container"
+               id="exercicios-dia-<?= $idDia ?>"
+              aria-live="polite">
+        </div> 
     </div>
 
   <?php endforeach;?> 
@@ -223,7 +229,11 @@ try {
     </div>
 </div>
  
-<script src="script/montarTreino.js"> </script>
+    <script>
+         const BASE_URL = <?= json_encode(rtrim(BASE_URL, '/')) ?>;
+         const BASE_URL_IMAGENS = <?= json_encode(BASE_URL_IMAGENS) ?>;
+    </script>
+<script src="script/montarTreino.js?v=<?php echo time(); ?>"> </script>
  
 </body>
 </html>
