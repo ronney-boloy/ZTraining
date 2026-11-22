@@ -1,21 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-    var toast = document.getElementById('toastSalvo');
-    var forms = document.querySelectorAll('.form-treino-dia');
- 
-    forms.forEach(function (form) {
-        form.addEventListener('submit', function (e) {
-            e.preventDefault();
- 
-            // TODO: quando tiver o backend pronto, envie os dados aqui antes de redirecionar, ex:
-            // fetch('salvarTreino.php', { method: 'POST', body: new FormData(form) });
- 
-            toast.classList.add('toast-salvo-visivel');
- 
-            setTimeout(function () {
-                window.location.href = 'dashboard.php';
-            }, 1800);
-        });
-    });
 
     //Código para a mudaança do painel
 
@@ -67,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function () {
                  alert("Selecione um dia");
                  return;
                 }
-         enviarMusculos(dados.idDia, dados.idsMusculo, botao)
+         enviarMusculos(dados.idDia, dados.idsMusculo, botao) //Chamada da função
        });
     });
 
@@ -142,13 +125,13 @@ document.addEventListener('DOMContentLoaded', function () {
                       console.log("Exercícios recebidos:", result.exercicios);
 
                  // Simula 4 segundos de busca
-                  await new Promise(tempo => setTimeout(tempo, 4000));
+                  await new Promise(tempo => setTimeout(tempo, 3000));
 
                 // Envia os exercícios para a função responsável pela exibição
-                  exibirExercicios(result.exercicios, result.idDia);
+                  exibirExercicios(result.exercicios, idDia);
 
              } catch(e) {
-                console.error("Erro na comunicação:", erro);
+                console.error("Erro na comunicação:", e);
 
                 areaResultado.textContent = "Não foi possível carregar os exercícios. Tente novamente.";
 
@@ -164,78 +147,288 @@ document.addEventListener('DOMContentLoaded', function () {
 //Funnção para exibir os exerccicios  dinnamicameente nno HTML
 function exibirExercicios(exercicios, idDia) {
 
-    const areaResultado = document.getElementById(`exercicios-dia-${idDia}`);
+    const container = document.getElementById(`exercicios-dia-${idDia}`);
 
-    // Limpa os resultados anteriores
-    areaResultado.replaceChildren();
+    if (!container) return;
 
-    // Verifica se o PHP encontrou exercícios
-    if (exercicios.length === 0) {
+    container.replaceChildren(); //Limpa o que foi usado anteriormente
 
-        const mensagem = document.createElement('p');
-
-        mensagem.textContent = "Nenhum exercício encontrado para os filtros selecionados.";
-
-        areaResultado.appendChild(mensagem);
-
+    if (!exercicios || exercicios.length === 0) {
+        container.textContent = "Nenhum exercício encontrado.";
         return;
     }
 
-    // Percorre cada exercício recebido do PHP
     exercicios.forEach(exercicio => {
 
-        // Cria o card
-        const card = document.createElement('article');
-        card.classList.add('exercicio-card');
+        const card = document.createElement("article");
+        card.classList.add("exercicio-card");
 
-        // Nome do exercício
-        const nome = document.createElement('h5');
-        nome.textContent = exercicio.exe_Nome || "Exercício sem nome";
+        const nome = document.createElement("h5");
+        nome.textContent = exercicio.exe_Nome;
 
-        // Instruções
-        const instrucao = document.createElement('p');
-        instrucao.textContent = exercicio.exe_Instrucao || "Instruções não disponíveis.";
+        const imagem = document.createElement("img")
 
-        // Nível
-        const nivel = document.createElement('p');
-        nivel.textContent = `Nível: ${exercicio.niv_Nome || "Não informado"}`;
+        imagem.src = BASE_URL_IMAGENS + exercicio.exe_Imagem; //puxa a imagem do banco vindo pela variave
+        imagem.alt = exercicio.exe_Nome; 
+        imagem.classList.add("exercicio-img");
 
-        // Músculos
-        const musculos = document.createElement('p');
-        musculos.textContent = `Músculos: ${(exercicio.musculos || []).join(', ')}`;
+        card.append(nome, imagem); //Add no elemento card
 
-        // Objetivos
-        const objetivos = document.createElement('p');
-        objetivos.textContent = `Objetivos: ${(exercicio.objetivos || []).join(', ')}`;
+        // Abre o modal ao clicar no card
+        card.addEventListener("click", () => {
+            abrirModalExercicio(exercicio, idDia);  //Chamada da função de abrir
+        });
 
-        // Equipamentos
-        const equipamentos = document.createElement('p');
-        equipamentos.textContent = `Equipamentos: ${(exercicio.equipamentos || []).join(', ')}`;
+        container.appendChild(card);
+    });
+}
+
+
+
+const modal = document.getElementById("modalExercicio");
+
+// Guarda o exercício atualmente aberto no modal começando com vazio
+let exercicioSelecionado = null;
+let diaSelecionadoModal = null;
+
+// Guarda os exercícios escolhidos, separados por dia
+const exerciciosEscolhidos = new Map();// Guarda o exercício atualmente aberto no modal
+
+
+function abrirModalExercicio(exercicio, idDia) {
+
+    exercicioSelecionado = exercicio
+    diaSelecionadoModal = idDia
+
+    document.getElementById("modalNome").textContent =
+        exercicio.exe_Nome;
+
+    document.getElementById("modalInstrucao").textContent =
+        exercicio.exe_Instrucao;
+
+    document.getElementById("modalObjetivo").textContent =
+        (exercicio.objetivos || []).join(", ");
+
+    document.getElementById("modalNivel").textContent =
+        exercicio.niv_Nome;
+
+    document.getElementById("modalEquipamento").textContent =
+        (exercicio.equipamentos || []).join(", ");
+
+    const imagem = document.getElementById("modalImagem");
+
+    imagem.src = BASE_URL_IMAGENS + exercicio.exe_Gif;
+    imagem.alt = exercicio.exe_Nome;
+
+    modal.classList.add("ativo");
+}
+
+function fecharModal() {
+    modal.classList.remove("ativo");
+    exercicioSelecionado = null;
+    diaSelecionadoModal =  null;
+}
+
+
+//Funções de abrir e fechar modal    
+
+document.getElementById("fecharModal").addEventListener("click", fecharModal); //Chamada da função de fechar
+
+document.getElementById("btnCancelarModal").addEventListener("click", fecharModal);
+
+
+
+// SALVAR EXERCÍCIO ESCOLHIDO
+document.getElementById("btnSalvarExercicio").addEventListener("click", () => {
+
+    if (!exercicioSelecionado || !diaSelecionadoModal) {
+        return;
+    }
+
+    const idDia = diaSelecionadoModal;
+
+    // Recupera os exercícios já escolhidos para esse dia
+    if (!exerciciosEscolhidos.has(idDia)) {
+        exerciciosEscolhidos.set(idDia, []); //Passa em forma de array
+    }
+
+    const lista = exerciciosEscolhidos.get(idDia);
+
+    // Evita adicionar o mesmo exercício duas vezes
+    const jaSelecionado = lista.some(
+        exercicio => exercicio.exe_Nome === exercicioSelecionado.exe_Nome
+    );
+
+    if (jaSelecionado) {
+
+        alert("Esse exercício já foi selecionado!");
+
+        fecharModal();
+        return;
+    }
+
+    // Adiciona o exercício à lista daquele dia
+    lista.push(exercicioSelecionado);  //Utilliza push paara colocar pois é um array
+
+    // Atualiza a lista visual  e chama a functionn
+    exibirSelecionados(idDia);
+
+    // Fecha o modal
+    fecharModal();
+});
+
+
+// EXIBIR EXERCÍCIOS ESCOLHIDOS NA PÁGINA HTML
+function exibirSelecionados(idDia) {
+
+    const container = document.getElementById(`selecionados-dia-${idDia}`);
+
+    if (!container) return;
+
+    container.replaceChildren();
+
+    const areaSelecionados = document.getElementById(
+        `area-selecionados-dia-${idDia}`
+    );
+
+    const lista = exerciciosEscolhidos.get(idDia) || [];
+
+      // Verifica se existe algum exercício selecionado
+    if (lista.length === 0) {
+        areaSelecionados.hidden = true;
+        return;
+    }
+
+        // Mostra a área quando existir pelo menos um exercício
+      areaSelecionados.hidden = false;
+   
+    lista.forEach((exercicio, index) => {
+
+        const card = document.createElement("article");
+        card.classList.add("exercicio-selecionado-card");
+
+        const nome = document.createElement("h5");
+        nome.textContent = exercicio.exe_Nome;
 
         const imagem = document.createElement("img");
 
-          imagem.src = BASE_URL_IMAGENS + exercicio.exe_Imagem;
-          imagem.alt = exercicio.exe_Nome;
-          imagem.classList.add("exercicio-img");
+        imagem.src = BASE_URL_IMAGENS + exercicio.exe_Imagem;
+        imagem.alt = exercicio.exe_Nome;
+        imagem.classList.add("exercicio-img");
 
-          card.appendChild(imagem);
+        // Botão para remover um exercício escolhido
+        const btnRemover = document.createElement("button");
 
-        // Adiciona todas as informações ao card
-        card.append(
-            nome,
-            instrucao,
-            nivel,
-            musculos,
-            objetivos,
-            equipamentos
-        );
+        btnRemover.type = "button";
+        btnRemover.textContent = "Remover";
 
-        // Adiciona o card à área de resultados
-        areaResultado.appendChild(card);
+        btnRemover.addEventListener("click", () => {
 
+            lista.splice(index, 1); //Remove do array com o método splice
+
+            exibirSelecionados(idDia);
+
+        });
+
+        card.append(nome, imagem, btnRemover);
+
+        container.appendChild(card);
+    
+    });
+}
+
+
+// ===== SALVAR TREINO =====
+const modalNomeTreino = document.getElementById("modalNomeTreino");
+const inputNomeTreino = document.getElementById("inputNomeTreino");
+const erroNomeTreino = document.getElementById("erroNomeTreino");
+const btnConfirmarTreino = document.getElementById("btnConfirmarTreino");
+
+function fecharModalNomeTreino() {
+    modalNomeTreino.classList.remove("ativo");
+    erroNomeTreino.textContent = "";
+}
+
+// Abre o modal só se houver pelo menos um exercício escolhido
+document.getElementById("btnSalvarTreino").addEventListener("click", () => {
+    let total = 0;
+    exerciciosEscolhidos.forEach(lista => total += lista.length);
+
+    if (total === 0) {
+        alert("Selecione pelo menos um exercício antes de salvar o treino.");
+        return;
+    }
+
+    modalNomeTreino.classList.add("ativo");
+    inputNomeTreino.focus();
+});
+
+document.getElementById("btnCancelarNomeTreino").addEventListener("click", fecharModalNomeTreino);
+
+btnConfirmarTreino.addEventListener("click", salvarTreino);
+inputNomeTreino.addEventListener("keydown", e => {
+    if (e.key === "Enter") salvarTreino();
+});
+
+
+async function salvarTreino() {
+    const nome = inputNomeTreino.value.trim(); //Limpa os espaços em brancos e extrai o valor
+
+    //Validação se o nome estiver vazio
+    if (!nome) {
+        erroNomeTreino.textContent = "Digite um nome para o treino.";
+        inputNomeTreino.focus(); //Foca o mouse para a barra de escrever
+        return;
+    }
+
+    // Monta: [{ idAlunoDivisaoDia: 15, exercicios: [3, 8, 21] }, ...]
+    const dias = [];
+    exerciciosEscolhidos.forEach((lista, idDia) => {
+        if (lista.length === 0) return;
+        //Colocaa no array oo idDia, e os exercicios vindo na lista
+        dias.push({ 
+            idAlunoDivisaoDia: idDia,  
+            exercicios: lista.map(ex => Number(ex.idExercicio)) // <-- confira o nome deste campo
+        });
     });
 
+    btnConfirmarTreino.disabled = true;
+    btnConfirmarTreino.textContent = "Salvando...";
+    erroNomeTreino.textContent = "";
+
+    //2° Fetch API
+    try {
+        const response = await fetch(`${BASE_URL}/back-end/aluno/salvarTreino.php`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "accept": "application/json"
+            },
+            body: JSON.stringify({ nome, dias })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+            throw new Error(result.erro || "Não foi possível salvar o treino.");
+        }
+
+        fecharModalNomeTreino();
+        document.getElementById("toastSalvo").classList.add("toast-salvo-visivel");
+
+        // Mantém o botão desabilitado para evitar salvar duas vezes
+        setTimeout(() => {
+            window.location.href = "dashboard.php";
+        }, 1800);
+
+    } catch (e) {
+        console.error("Erro ao salvar treino:", e);
+        erroNomeTreino.textContent = e.message;
+        btnConfirmarTreino.disabled = false;
+        btnConfirmarTreino.textContent = "Salvar treino";
+    }
 }
+
  
 
 

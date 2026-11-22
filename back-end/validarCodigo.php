@@ -32,7 +32,7 @@ if (!preg_match('/^[0-9]{6}$/', $codigoDigitado)) {
     die();//
 }
 
-$query = $conn->prepare("SELECT usuCodigo, idValidar FROM tblUsuarios WHERE idUsuarios = ? ");
+$query = $conn->prepare("SELECT usuCodigo, idValidar, usuNome, usuEmail FROM tblUsuarios WHERE idUsuarios = ? ");
 
 $query->execute([$idUsuario]);
 
@@ -63,17 +63,28 @@ $query = $conn->prepare(" UPDATE tblUsuarios SET idValidar = 1 WHERE idUsuarios 
 $query->execute([$idUsuario]);
 
 //Verifica a escolha que o usuário teve
-$query = $conn->prepare("SELECT aluAcompanhamento FROM tblAluno WHERE idUsuarios = ? ");
+$query = $conn->prepare("SELECT idAluno, aluAcompanhamento FROM tblAluno WHERE idUsuarios = ? ");
 
 $query->execute([$idUsuario]);
 
 $aluno = $query->fetch(PDO::FETCH_ASSOC);
 
-//
+//Verificando se eu encontro ou não um aluno 
 if (!$aluno) {
     redirecionarComErro('login.php', 'aluno_nao_encontrado');
     die();
+ 
 }
+
+//inicio uma sessão usuário, pq assim que o usuário verificar o código a sessão do código encerra
+//não tendo outra sessão(é por isso que redireciona para o login, para ele iniciar a sessão do usuário)
+
+$_SESSION['usuario'] = [
+    'id' => $usuario['idUsuarios'],
+    'nome' => $usuario['usuNome'],
+    'email' => $usuario['usuEmail'],
+    'alunoID' => $aluno['idAluno'],
+  ];
 
 //Quando o usuário termina de verificar encerra(só a sessão d verificação)
 unset($_SESSION['usuario_verificacao']);
@@ -84,8 +95,32 @@ if ($aluno['aluAcompanhamento'] === 'Personal') {
     redirecionarComSucesso('escolher-personal.php', 'email_validado');
     die();
 } else {
-    redirecionarComSucesso('aluno/fichaTecnica.php', 'email_validado');
+
+    $queryFicha = $conn->prepare("SELECT idFicha FROM tblFicha WHERE idAluno =?");
+    $queryFicha->execute([$aluno['idAluno']]);
+
+    $ficha = $queryFicha->fetch(PDO::FETCH_ASSOC);
+
+    if(isset($ficha['idFicha']) && isset($aluno['idAluno']))  {
+        redirecionarComSucesso('aluno/dashboard.php', 'ficha_encontrada');
+    
+    } else {
+        redirecionarComSucesso('aluno/fichaTecnica.php', 'login_realizado');
+    }
+    
     die();
 }
+
+
+
+//ele vai verificar depois da escolha da pessoa se ela tem ou não ficha
+/*
+cria conta
+escolhe
+validameail
+volta a escolha(so no sistema)
+redireciona p ficha ou p dashboard
+*/ 
+
 
 ?>

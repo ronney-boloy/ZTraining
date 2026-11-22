@@ -210,15 +210,87 @@ try {
            <button type="button" class="btnMusculo">Buscar Exercicios</button>
           <!----Entra aqui a listta de exercicios que irão aparecer---->         
 
-           <!-- Resultado da Fetch API -->
+           <!-- Resultado da Fetch API e exercicios aparecendo -->
         <div class="exercicios-container"
                id="exercicios-dia-<?= $idDia ?>"
               aria-live="polite">
         </div> 
-    </div>
+
+<!-- Exercícios selecionados pelo usuário -->
+       <div class="selecionados-area"
+          id="area-selecionados-dia-<?= $idDia ?>" 
+          hidden>
+            <h4>Exercícios selecionados</h4>
+
+           <div class="exercicios-selecionados"
+               id="selecionados-dia-<?= $idDia ?>">
+          </div>
+      </div>
+ </div>
 
   <?php endforeach;?> 
+
+   <div class="salvar-treino-bar">
+        <button type="button" class="btn-salvar-treino" id="btnSalvarTreino">
+        <i class="ti ti-device-floppy"></i> Salvar treino
+     </button>
+    </div>
 </div>   
+
+
+<!---Tela que abre ao clicar em um exercicio--->
+  <div class="modal-exercicio" id="modalExercicio">
+    <div class="modal-exercicio-conteudo">
+
+        <div class="modal-exercicio-header">
+            <h3 id="modalNome"></h3>
+            <button type="button" id="fecharModal" class="btn-fechar">
+                &times;
+            </button>
+        </div>
+
+        <img id="modalImagem" src="" alt="" class="modal-gif">
+
+        <div class="modal-detalhes">
+            <h4>Instruções</h4>
+            <p id="modalInstrucao"></p>
+
+            <p><strong>Objetivo:</strong> <span id="modalObjetivo"></span></p>
+            <p><strong>Nível:</strong> <span id="modalNivel"></span></p>
+            <p><strong>Equipamento:</strong> <span id="modalEquipamento"></span></p>
+        </div>
+
+        <div class="modal-acoes">
+            <button type="button" id="btnSalvarExercicio">
+                Salvar exercício
+            </button>
+
+            <button type="button" id="btnCancelarModal">
+                Cancelar
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal para digitar o nome do treino do botão salvar -->
+<div class="modal-exercicio" id="modalNomeTreino">
+       <div class="modal-exercicio-conteudo">
+          <div class="modal-exercicio-header">
+            <h3>Nome do treino</h3>
+          </div>
+
+        <input type="text" id="inputNomeTreino" class="input-nome-treino"
+               maxlength="40" placeholder="Ex: Hipertrofia Maio" autocomplete="off">
+        <p class="erro-nome-treino" id="erroNomeTreino"></p>
+
+        <div class="modal-acoes">
+            <button type="button" id="btnConfirmarTreino">Salvar treino</button>
+            <button type="button" id="btnCancelarNomeTreino">Cancelar</button>
+        </div>
+    </div>
+</div>
+
     <?php include '../_inc/footer.php';?>
 
     <div class="toast-salvo" id="toastSalvo">
