@@ -124,7 +124,7 @@ $divisao = $divisaoQuery->fetchAll(PDO::FETCH_ASSOC);
                 <p>Olá! Seja muito bem-vindo. Preencha os campos abaixo com os seus dados para começar a utilizar o sistema.</p>
             </div>
 
-            <form action="<?= BASE_URL ?>/back-end/update.php" method="POST" class="ficha-form-card">
+            <form action="<?= BASE_URL ?>/back-end/aluno/update.php" method="POST" class="ficha-form-card">
                  <input type="hidden" name="idFicha" value="<?= $ficha['idFicha'] ?>">
                 <!-- Peso e Altura -->
                 <div class="form-row">

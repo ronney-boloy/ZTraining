@@ -1,14 +1,16 @@
 <?php
 
-require_once __DIR__ . '/../_conn/conect.php';
-require_once __DIR__ . '/../_inc/config.php';
-require_once __DIR__ . '/../_inc/base.php';
+require_once __DIR__ . '/../../_conn/conect.php';
+require_once __DIR__ . '/../../_inc/config.php';
+require_once __DIR__ . '/../../_inc/base.php';
 
 if (!isset($_SESSION['usuario'])) {
     header("Location: ../login.php");
     exit;
 }
 try {
+
+
 //vai me dizer as informações do usuário
 $usuario = $_SESSION['usuario'];
 
