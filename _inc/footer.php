@@ -25,7 +25,7 @@
                     <h3>Ajuda e Suporte</h3>
                     <a href="/login.php">Se Cadastre</a>
                     <a href="#">Termos de Uso</a>
-                    <a href="#">Quem Somos</a>
+                    <a href="<?=BASE_URL?>/sobre.php">Quem Somos</a>
                 </div>
 
                 <div class="info2">

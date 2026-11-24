@@ -1,0 +1,116 @@
+/* =========================================================
+   ZTRAINING — TREINO DE HOJE (aluno/treinoDia.php)
+   Usa as variáveis do dashboard.css (:root) e o Bootstrap p/ grid.
+   Carregar DEPOIS do Bootstrap.
+   ========================================================= */
+
+/* Voltar */
+.td-voltar {
+    color: #999;
+    font-size: .9rem;
+    font-weight: 600;
+    transition: color .2s ease;
+}
+.td-voltar:hover { color: var(--redVibrante); }
+
+/* Resumo (mesmo visual do .dash-card) */
+.td-resumo-item {
+    background-color: var(--cinzaCard);
+    border: 1px solid var(--cinzaBorda);
+    border-radius: 16px;
+    transition: all .3s ease;
+}
+.td-resumo-item:hover {
+    border-color: var(--redVibrante);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 51, 51, .15);
+}
+.td-resumo-item > i {
+    width: 54px; height: 54px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px;
+    background-color: #1c1c1c;
+    color: var(--redVibrante);
+    font-size: 1.5rem;
+    transition: all .3s ease;
+}
+.td-resumo-item:hover > i { background-color: var(--redVibrante); color: var(--offWhite); }
+.td-resumo-item strong { display: block; color: var(--offWhite); font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+.td-resumo-item span { color: #999; font-size: .85rem; }
+
+/* Chips de músculos (mesmo padrão do seletor de músculos da pag de montar: dourado) */
+
+.td-chip {
+    border: 1px solid var(--Dourado);
+    color: var(--offWhite);
+    font-family: 'Montserrat', sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    margin-top: 1%;
+}
+.td-chip-mini {
+    border: 1px solid var(--Dourado);
+    background-color: transparent;
+    color: var(--Dourado);
+    font-size: .72rem;
+    font-weight: 600;
+}
+
+/* Card do exercício */
+.td-exercicio {
+    --bs-card-bg: #1c1c1c;
+    --bs-card-border-color: var(--cinzaBorda);
+    --bs-card-color: var(--offWhite);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+}
+.td-exercicio:hover {
+    transform: translateY(-4px);
+    border-color: var(--redVibrante);
+    background-color: #242424;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .3);
+}
+.td-exercicio h3 { color: var(--offWhite); font-size: 1.05rem; font-weight: 700; }
+
+.td-ex-midia {
+    min-height: 190px;
+    background: #fff;                 /* gifs/imagens da API têm fundo branco */
+    display: flex; align-items: center; justify-content: center;
+}
+.td-ex-midia img { padding: 8px; object-fit: contain; }
+.td-ex-midia > i { font-size: 3rem; color: var(--redVibrante); }
+
+.td-ex-num {
+    z-index: 2;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background-color: var(--redVibrante);
+    color: var(--offWhite);
+    font-size: .85rem; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(255, 51, 51, .4);
+}
+
+.td-ex-meta li {
+    padding: 5px 12px;
+    border: 1px solid var(--cinzaBorda);
+    border-radius: 30px;
+    background-color: var(--cinzaCard);
+    color: var(--offWhite);
+    font-size: .82rem; font-weight: 600;
+}
+.td-ex-meta i { color: var(--redVibrante); }
+
+.td-muted { color: #999; }
+.td-instrucao-link { color: var(--Dourado); text-decoration: none; }
+.td-instrucao-link:hover { color: var(--offWhite); }
+.td-instrucao-link i { transition: transform .2s ease; }
+.td-instrucao-link[aria-expanded="true"] i { transform: rotate(180deg); }
+
+
+/* Responsividade */
+@media (max-width: 575.98px) {
+    .td-ex-midia { min-height: 220px; }
+    .td-resumo-item { padding: 14px !important; }
+}

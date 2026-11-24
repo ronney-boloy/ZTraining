@@ -47,7 +47,8 @@ unset($_SESSION['old']); // limpa depois de usar
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <!----FONT DE ICONES TABLER ICONS----->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-    <title>ZTraining</title>
+      <link rel="shortcut icon" href="../images/android-chrome-192x192.png" type="image/x-icon">
+    <title>ZTraining | Cadastro Aluno </title>
 
     
 

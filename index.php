@@ -22,6 +22,7 @@ include_once '_inc/base.php';
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     <!------Biblioteca AOS JS para animações----->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+      <link rel="shortcut icon" href="images/android-chrome-192x192.png" type="image/x-icon">
     <title>ZTraining</title> 
 </head>
 

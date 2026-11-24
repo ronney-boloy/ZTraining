@@ -116,11 +116,19 @@ try {
    <link rel="stylesheet" href="../styles/montarTreino.css?v=<?php echo time(); ?>">
    <link rel="stylesheet" href="../styles/footer.css?v=<?php echo time(); ?>">
    <link rel="stylesheet" href="../styles/menu.css?v=<?php echo time(); ?>">
-    <title>Montar Treino </title>
+   <link rel="stylesheet" href="../styles/treino-dia.css?v=<?php echo time(); ?>">
+     <link rel="shortcut icon" href="../images/android-chrome-192x192.png" type="image/x-icon">
+    <title> ZTraining | Montar Treino </title>
 </head>
 <body>
 
     <?php include '../_inc/menu-aluno.php';?>
+
+     <a href="dashboard.php"
+       class="td-voltar text-decoration-none">
+        <i class="ti ti-arrow-left"></i>
+        Voltar ao Dashboard
+    </a>
      
        <div class="container">
               <div class = "treino-montagem">
@@ -157,7 +165,7 @@ try {
                               <span class="ficha-dados">  <?=htmlspecialchars (implode(', ', $divisao))?> </span>
                      </div>
                      <div class="col">
-                             <span class="ficha-label">  <a href="fichaTecnica.php">  Editar Ficha Técnica  </a> </span>
+                             <span class="ficha-label">  <a href="ficha.php">  Editar Ficha Técnica  </a> </span>
                      </div>
                  </div>
              </div>      

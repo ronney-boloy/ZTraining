@@ -10,15 +10,131 @@ if (!isset($_SESSION['usuario'])) {
 }
  
 $aluno = $_SESSION['usuario'];
- 
-/*
-    Por enquanto o dashboard está apenas com a estrutura visual (HTML + CSS).
-    Quando entrar a lógica, aqui vão:
-    - Query para verificar se o aluno já tem um treino montado para hoje
-    - Query com os dados desse treino (nome, grupo muscular, duração, qtd de exercícios)
-    A seção "Treino de Hoje" só deve aparecer quando essa verificação for true.
-*/
-$temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com treino já montado"
+$idAluno = $aluno['alunoID'];
+
+
+ //Config o dia atual
+date_default_timezone_set('America/Sao_Paulo');
+
+
+
+$diasSemana = [
+    1 => 'Seg',
+    2 => 'Ter',
+    3 => 'Qua',
+    4 => 'Qui',
+    5 => 'Sex',
+    6 => 'Sáb',
+    7 => 'Dom'
+];
+
+$diaHoje = $diasSemana[(int) date('N')]; //A função date('N') retorna um número de 1 a 7, começando na segunda-feira.
+//Ex: 1 - Seg, 2 - Ter, 3 - Qua e etc 
+//Dps transforma em array paraa podermos acessaar ddesa forma o valor
+
+$temTreinoHoje = false;
+$treinoHoje = null;
+
+
+try {
+
+   //1° Consulta SQL - Procura o  id do treino, o  nome e a letra
+    $sql = "
+        SELECT
+            t.idTreino,
+            t.treNome,
+            adi.letra,
+            COUNT(te.idTreino_Exercicio) AS qtdExercicios
+        FROM tblTreino t
+
+        INNER JOIN tblAluno_divisao_dias adi   
+            ON adi.idAlunoDivisaoDia = t.idAlunoDivisaoDia
+
+        INNER JOIN tblAluno_Divisao ad
+            ON ad.idDivisao_Aluno = adi.idDivisao_Aluno
+
+        INNER JOIN tblDias d  ON 
+        d.idDias = adi.idDias  
+
+        LEFT JOIN tblTreino_Exercicio te
+            ON te.idTreino = t.idTreino
+
+        WHERE t.idAluno = ?
+          AND ad.idAluno = ?
+          AND d.diaNome =  ?
+
+        GROUP BY
+            t.idTreino,
+            t.treNome,
+            adi.letra
+
+        HAVING COUNT(te.idTreino_Exercicio) > 0
+
+        ORDER BY t.idTreino DESC
+        LIMIT 1
+    ";
+
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([$idAluno, $idAluno, $diaHoje]);
+
+    $treinoHoje = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    $temTreinoHoje = (bool) $treinoHoje;
+
+
+    // 2° Consulta SQL - Busca o próximo treino montado que o aluno ainda não finalizou.
+$sql = "
+    SELECT
+        t.idTreino,
+        t.treNome,
+        adi.letra,
+        d.diaNome,
+        COUNT(te.idTreino_Exercicio) AS qtdExercicios
+    FROM tblTreino t
+
+    INNER JOIN tblAluno_divisao_dias adi
+        ON adi.idAlunoDivisaoDia = t.idAlunoDivisaoDia
+
+    INNER JOIN tblAluno_Divisao ad
+        ON ad.idDivisao_Aluno = adi.idDivisao_Aluno
+
+    INNER JOIN tblDias d
+        ON d.idDias = adi.idDias
+
+    INNER JOIN tblTreino_Exercicio te
+        ON te.idTreino = t.idTreino
+
+    WHERE t.idAluno = ?
+      AND ad.idAluno = ?
+      AND d.diaNome IN ('Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom')
+      AND NOT EXISTS (
+          SELECT 1
+          FROM tblRegistroTreino r
+          WHERE r.idTreino = t.idTreino
+            AND r.idAluno = t.idAluno
+            AND r.regStatus = 'finalizado'
+      )
+
+    GROUP BY t.idTreino, t.treNome, adi.letra, d.diaNome
+
+    ORDER BY
+        MOD(FIELD(d.diaNome, 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom') - ? + 7, 7),
+        adi.letra ASC,
+        t.idTreino DESC
+    LIMIT 1
+";
+
+// Usa a data de São Paulo configurada no início do dashboard.
+$stmt = $conn->prepare($sql);
+$stmt->execute([$idAluno, $idAluno, (int) date('N')]);
+
+$treinoHoje = $stmt->fetch(PDO::FETCH_ASSOC);
+$temTreinoHoje = (bool) $treinoHoje;
+
+} catch (PDOException $e) {
+    error_log('Erro ao buscar treino de hoje: ' . $e->getMessage());
+}
+
 ?>
 
 
@@ -40,7 +156,8 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
    <!----FONT DE ICONES TABLER ICONS----->
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-   <title>Painel Administrativo de Aluno | ZTraining </title>
+     <link rel="shortcut icon" href="../images/android-chrome-192x192.png" type="image/x-icon">
+   <title>ZTraining | Dashboard Aluno </title>
 
 
 
@@ -54,7 +171,7 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
             <!-- ------------CABEÇALHO DE BOAS-VINDAS------------ -->
             <div class="dash-header">
                 <h1>Olá, <span><?= htmlspecialchars($aluno['nome']) ?></span></h1>
-                <p>Vamos continuar sua evolução hoje?</p>
+                <p>Venha conferir o seu treino de hoje!</p>
             </div>
  
             <!-- ------------TREINO DE HOJE------------ -->
@@ -66,15 +183,18 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
                 </div>
  
                 <div class="treino-hoje-info">
-                    <span class="treino-hoje-label">Treino de hoje</span>
-                    <h2>Treino de Peito e Tríceps</h2>
+                    <span class="treino-hoje-label">Treino de hoje: 
+                      <?= htmlspecialchars($treinoHoje['letra'])?>
+                    </span>
+                    <h2><?= htmlspecialchars($treinoHoje['treNome']) ?></h2>
                     <div class="treino-hoje-meta">
                         <span><i class="ti ti-clock"></i> 60 minutos</span>
-                        <span><i class="ti ti-list-check"></i> 8 exercícios</span>
+                        <span><i class="ti ti-list-check"></i> <?= (int) $treinoHoje['qtdExercicios'] ?> Exercicios</span>
                     </div>
                 </div>
  
-                <a href="#" class="btn-treino-hoje">Iniciar treino</a>
+                 <a href="treinoDia.php?idTreino=<?= (int) $treinoHoje['idTreino'] ?>"
+                    class="btn-treino-hoje">  Iniciar treino </a>
             </div>
             <?php endif; ?>
  
@@ -138,9 +258,10 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
                 </div>
             </div>
 
-          <!---3° Seção mostrando o progresso caso o aluno já tenha realizado treinos--->  
+          <!---3° Seção mostrando o progresso caso o aluno já tenha realizado treinos
           
     <div class="dash-header-progresso">
+      
          <h1> <i class="ti-arrow-left"> </i> Acompanhe o seu <span> progresso</span> <i class="ti-arrow-left"> </i> </h1>
          <p>Veja os seus dados</p>
     </div>
@@ -172,7 +293,7 @@ $temTreinoHoje = true; // exemplo estático, só pra visualizar o estado "com tr
           </div>
         </div>
       </div>
-    </div>
+    </div>  -->  
 
 
   </div>

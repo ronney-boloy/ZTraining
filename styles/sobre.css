@@ -1,333 +1,406 @@
-body {
-  font-family: 'Montserrat';
-  margin: 0;
-  padding: 0;
-}
 
-/* Paleta de Cores usadas no site */
+/* =====================================
+   ZTRAINING - PÁGINA SOBRE
+===================================== */
 
 :root {
-  --pretoPrincipal: black;
-  --offWhite: rgb(255, 255, 242);
-  --redEscuro: #c0392b;
-  --redVibrante: #ff3333;
-  --redSangue: #e74c3c;
-  --Dourado: #D4AF37;
-  --AzulTech: #3B82F6;
-  --CinzaChumbo: #2B2B2B;
-  --Verdesucesso: #27AE60;
-  --LaranjaEnergia: #FF8C42;
-
+    --pretoPrincipal: #000000;
+    --offWhite: rgb(255, 255, 242);
+    --redEscuro: #c0392b;
+    --redVibrante: #ff3333;
+    --redSangue: #e74c3c;
+    --Dourado: #D4AF37;
+    --AzulTech: #3B82F6;
+    --CinzaChumbo: #2B2B2B;
+    --Verdesucesso: #27AE60;
+    --LaranjaEnergia: #FF8C42;
 }
 
-header {
-  height: 80px;
-  width: 100%;
-  /* background-color: #E63946; */
-  background-color: var(--pretoPrincipal);
-  justify-content: center;
-  display: flex;
-  align-items: center;
+.pagina-sobre {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--pretoPrincipal);
+    color: var(--offWhite);
 }
 
-
-.ZT {
-  width: 200px;
-  height: 50px;
-  color: rgb(255, 255, 242);
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-size: 25px;
-}
-
-.ZT a {
-  color: var(--offWhite);
-  list-style: none;
-  text-decoration: none;
-}
+/* =====================================
+   BANNER
+===================================== */
 
 .banner-sobre {
-  height: 700px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  background-color: var(--offWhite);
-  background-image: url(../images/Banner.png);
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  position: relative;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(110, 0, 0, 0.92) 0%,
+            rgba(45, 0, 0, 0.78) 45%,
+            rgba(0, 0, 0, 0.65) 100%
+        ),
+        url('../images/foto-sobre.jpg');
+        
+
+    background-size: cover;
+    background-position: center;
 }
 
-.blc {
-  background-color: rgba(255, 0, 0, 0.5);
-  width: 90%;
-  padding: 100px;
-  border-radius: 15px;
-  margin: 0%;
-  transform: translate(0, -60%);
+.banner-sobre .container {
+    position: relative;
+    z-index: 1;
 }
-
 
 .texto-banner {
-  text-align: center;
-  color: var(--offWhite);
-  box-sizing: border-box;
+    max-width: 720px;
+    padding: 25px 0 25px 28px;
+    border-left: 5px solid var(--redVibrante);
 }
 
+.etiqueta-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 
-.btnComecar {
-  background-color: var(--redVibrante);
-  list-style: none;
-  color: var(--offWhite);
-  text-decoration: none;
-  border-radius: 10px;
-  font-size: 1.1rem;
-  font-weight: bolder;
-  transition: all 0.3 ease;
-  cursor: pointer;
-  display: inline-block;
-  /* Como o botão está como <a> então usei essa propriedade para poder add altura e largura no botão, <a> não aceitaa diretaamennte width e heigth */
-  padding: 8px 20px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
+    color: #ffb3b3;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
 }
 
-/* Animação CSS do botão */
-
-.btnComecar:hover {
-  transform: scale(1.1);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-  background-color: var(--redVibrante);
+.etiqueta-banner i {
+    font-size: 1.2rem;
 }
 
-.btnComecar:active {
-  transform: scale(0.95);
+.texto-banner h1 {
+    color: var(--offWhite);
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 20px;
 }
 
-
-
-/* Animação de pulso contínua (opcional) */
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.05);
-  }
-
-  100% {
-    transform: scale(1);
-  }
+.texto-banner h1 span {
+    color: var(--redVibrante);
 }
 
-/*  animação de pulso */
-.btnComecar {
-  animation: pulse 2s infinite;
+.texto-banner p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #eeeeee;
+    margin: 0;
 }
 
+/* =====================================
+   DESCRIÇÃO E OBJETIVO
+===================================== */
 
-/*Responsividade da tela do banner para mobile */
+.informacoes-sobre {
+    padding: 85px 0 65px;
+    background-color: var(--pretoPrincipal);
+}
 
-@media(max-width: 480px) {
+.painel-info {
+    height: 100%;
+    padding: 30px;
+    border-radius: 20px;
 
-  .blc {
-    width: 85%;
-    /* Ajusta el ancho en móvil */
-    transform: translate(30%, -60%);
-    /* Menos desplazamiento en móvil */
-  }
+    background: linear-gradient(
+        145deg,
+        #292929,
+        #191919
+    );
+
+    border: 1px solid #444444;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.painel-info:hover {
+    transform: translateY(-6px);
+    border-color: var(--redVibrante);
+    box-shadow: 0 12px 30px rgba(255, 51, 51, 0.12);
+}
+
+.cabecalho-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.icone-info {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--redVibrante),
+        var(--redEscuro)
+    );
+
+    border-radius: 15px;
+    color: white;
+}
+
+.icone-info i {
+    font-size: 2rem;
+}
+
+.cabecalho-info h2 {
+    color: var(--offWhite);
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.conteudo-info {
+    min-height: 170px;
+    padding: 25px;
+
+    border: 1px solid rgba(255, 51, 51, 0.65);
+    border-radius: 12px;
+
+    background-color: rgba(0, 0, 0, 0.18);
+}
+
+.conteudo-info p {
+    color: #cccccc;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* =====================================
+   EQUIPE
+===================================== */
+
+.secao-equipe {
+    padding: 65px 0 110px;
+    background-color: var(--pretoPrincipal);
+}
+
+.titulo-secao {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.subtitulo-secao {
+    display: block;
+    color: var(--redVibrante);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.titulo-secao h2 {
+    color: var(--offWhite);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.titulo-secao h2 span {
+    color: var(--redVibrante);
+}
+
+.titulo-secao p {
+    color: #aaaaaa;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* =====================================
+   CARDS DOS INTEGRANTES
+===================================== */
+
+.card-integrante {
+    height: 100%;
+    padding: 30px 18px 22px;
+
+    background: linear-gradient(
+        145deg,
+        #282828,
+        #171717
+    );
+
+    border: 1px solid rgba(255, 51, 51, 0.7);
+    border-radius: 20px;
+
+    text-align: center;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.card-integrante:hover {
+    transform: translateY(-10px);
+    border-color: var(--redVibrante);
+    box-shadow: 0 15px 35px rgba(255, 51, 51, 0.15);
+}
+
+.foto-integrante {
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #444444;
+    border: 3px solid var(--redVibrante);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.foto-integrante i {
+    font-size: 4.5rem;
+    color: #bbbbbb;
+}
+
+.foto-integrante img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-integrante h3 {
+    color: var(--offWhite);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.funcao-integrante {
+    display: inline-block;
+    max-width: 100%;
+    padding: 8px 12px;
+
+    background-color: #a91f28;
+    color: white;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.contribuicao-integrante {
+    min-height: 175px;
+    margin-top: 22px;
+    padding: 18px 12px;
+
+    border: 1px solid rgba(255, 51, 51, 0.7);
+    border-radius: 12px;
+
+    background-color: rgba(0, 0, 0, 0.16);
+    text-align: left;
+}
+
+.contribuicao-integrante h4 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--redVibrante);
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.contribuicao-integrante h4 i {
+    font-size: 1.1rem;
+}
+
+.contribuicao-integrante p {
+    color: #bdbdbd;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 991px) {
+
+    .banner-sobre {
+        min-height: 380px;
+    }
+
+    .informacoes-sobre {
+        padding: 60px 0;
+    }
+
+    .secao-equipe {
+        padding: 40px 0 80px;
+    }
 
 }
 
-/*Telas de celulares maiores*/
+@media (max-width: 576px) {
 
-@media(max-width:768px) {}
+    .banner-sobre {
+        min-height: 350px;
+        padding: 55px 0;
+    }
 
-/*Responsividade para tablet no banner */
+    .texto-banner {
+        padding-left: 18px;
+    }
 
-@media (min-width:769px) and (max-width:1024px) {}
+    .texto-banner p {
+        font-size: 0.9rem;
+    }
 
-/* Estilização da area do sobre */
+    .painel-info {
+        padding: 22px;
+    }
 
-.cards-sobre {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 20px;
-  background-color: var(--pretoPrincipal);
-}   
-.cards-sobre .card {
-  background-color: var(  --CinzaChumbo);
-  color: var(--offWhite);
-}   body {
-  font-family: 'Montserrat';
-  margin: 0;
-  padding: 0;
-}
+    .cabecalho-info {
+        gap: 12px;
+    }
 
-/* Paleta de Cores usadas no site */
+    .icone-info {
+        width: 55px;
+        height: 55px;
+    }
 
-:root {
-  --pretoPrincipal: black;
-  --offWhite: rgb(255, 255, 242);
-  --redEscuro: #c0392b;
-  --redVibrante: #ff3333;
-  --redSangue: #e74c3c;
-  --Dourado: #D4AF37;
-  --AzulTech: #3B82F6;
-  --CinzaChumbo: #2B2B2B;
-  --Verdesucesso: #27AE60;
-  --LaranjaEnergia: #FF8C42;
+    .cabecalho-info h2 {
+        font-size: 1.2rem;
+    }
 
-}
+    .conteudo-info {
+        min-height: 145px;
+        padding: 18px;
+    }
 
-header {
-  height: 80px;
-  width: 100%;
-  /* background-color: #E63946; */
-  background-color: var(--pretoPrincipal);
-  justify-content: center;
-  display: flex;
-  align-items: center;
-}
+    .card-integrante {
+        max-width: 380px;
+        margin: 0 auto;
+    }
 
-
-.ZT {
-  width: 200px;
-  height: 50px;
-  color: rgb(255, 255, 242);
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-size: 25px;
-}
-
-.ZT a {
-  color: var(--offWhite);
-  list-style: none;
-  text-decoration: none;
-}
-
-.banner-sobre {
-  height: 700px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  background-color: var(--offWhite);
-  background-image: url(../images/Banner.png);
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-}
-
-.blc {
-  background-color: rgba(255, 0, 0, 0.5);
-  width: 90%;
-  padding: 100px;
-  border-radius: 15px;
-  margin: 0%;
-  transform: translate(0, -60%);
-}
-
-
-.texto-banner {
-  text-align: center;
-  color: var(--offWhite);
-  box-sizing: border-box;
-}
-
-
-.btnComecar {
-  background-color: var(--redVibrante);
-  list-style: none;
-  color: var(--offWhite);
-  text-decoration: none;
-  border-radius: 10px;
-  font-size: 1.1rem;
-  font-weight: bolder;
-  transition: all 0.3 ease;
-  cursor: pointer;
-  display: inline-block;
-  /* Como o botão está como <a> então usei essa        propriedade para poder add altura e largura no botão, <a> não aceitaa diretaamennte width e heigth */
-  padding: 8px 20px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.8);
-}
-
-/* Animação CSS do botão */
-
-.btnComecar:hover {
-  transform: scale(1.1);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-  background-color: var(--redVibrante);
-}
-
-.btnComecar:active {
-  transform: scale(0.95);
-}
-
-
-
-/* Animação de pulso contínua (opcional) */
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.05);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-/*  animação de pulso */
-.btnComecar {
-  animation: pulse 2s infinite;
-}
-
-
-/*Responsividade da tela do banner para mobile */
-
-@media(max-width: 480px) {
-
-  .blc {
-    width: 85%;
-    /* Ajusta el ancho en móvil */
-    transform: translate(30%, -60%);
-    /* Menos desplazamiento en móvil */
-  }
+    .titulo-secao {
+        margin-bottom: 35px;
+    }
 
 }
-
-/*Telas de celulares maiores*/
-
-@media(max-width:768px) {}
-
-/*Responsividade para tablet no banner */
-
-@media (min-width:769px) and (max-width:1024px) {}
-
-/* Estilização da area do sobre */
-
-.cards-sobre {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 20px;
-  background-color: var(--pretoPrincipal);
-}   
-.cards-sobre .card {
-  background-color: var(  --CinzaChumbo);
-  color: var(--offWhite);
-}   

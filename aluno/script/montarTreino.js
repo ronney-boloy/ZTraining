@@ -79,8 +79,9 @@ document.addEventListener('DOMContentLoaded', function () {
      const areaResultado = document.getElementById(`exercicios-dia-${idDia}`)
 
               if( !idsMusculo || idsMusculo.length ===  0) {  //Verifica se selecionou pelo menos um musculo, como é um array se utiliza a propriedade .legth
-                    alert("Selecione pelo menos um músculo")
-                    return;
+                  areaResultado.textContent  = "Selecione pelo menos um músculo!"
+                  areaResultado.style.backgroundColor(ff3333) 
+                  return;
                 } 
           
          const dadosJSON = JSON.stringify({ 
@@ -108,10 +109,10 @@ document.addEventListener('DOMContentLoaded', function () {
                            botao.textContent = "Buscando exercícios...";
                            areaResultado.textContent = "Carregando exercícios...";
                     }  else if (response.status >= 500) {
-                        alert('Erro de conexão com o servidor: ' + response.status)
+                        areaResultado.textContent = "Erro de conexão com o servidor: " + response.status
                         return
                     }  else if(response.status === 404) {
-                        alert('Url não encontrada: ' + response.status)
+                         areaResultado.textContent = "Url não encontrada: " + response.status
                         return
                     }
 
