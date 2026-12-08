@@ -1,5 +1,5 @@
 
-# :chocolate_bar: ZTraining
+# :weight_lifting: ZTraining
 > Sistema de montagem e gerenciamento de treinos personalizados de musculação
 ---
 ## :pencil2: Descrição 
@@ -44,8 +44,8 @@ para obter os dados dos exercícios usados na montagem dos treinos.
 ## :man_technologist: Desenvolvedores
 
 **Ronney Louis Vieira Mancebo Boloy**
-Git Hub: 
-Linkedin:
+* Git Hub: 
+* Linkedin:
 
 **Marcela Ferreira da Silva** 
 
@@ -54,4 +54,4 @@ Linkedin:
 
 
 **Nikolas do Santos Cavalca** 
-Git Hub: 
+* Git Hub: 
