@@ -44,7 +44,7 @@ para obter os dados dos exercícios usados na montagem dos treinos.
 ## :man_technologist: Desenvolvedores
 
 **Ronney Louis Vieira Mancebo Boloy**
-* Git Hub: 
+* Git Hub: https://github.com/ronney-boloy
 * Linkedin:
 
 **Marcela Ferreira da Silva** 
