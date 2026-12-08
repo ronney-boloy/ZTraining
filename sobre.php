@@ -41,8 +41,7 @@ include_once '_inc/base.php';
                 <h1>Sobre o <span>ZTraining</span></h1>
 
                 <p>
-                    <!-- INSERIR TEXTO DE APRESENTAÇÃO -->
-                   Conheça o nosso projeto escolar do curso de técnico de Desenvolvimento de Sistemas e cada um de seus integrantes responsáveis pela sua construção.
+                   Conheça o nosso projeto escolar da ETEC Prof Alfredo de Barros Santos (Guaratinguetá-SP) do curso técnico de Desenvolvimento de Sistemas e cada um de seus integrantes responsáveis pela sua construção.
                 </p>
 
             </div>
@@ -68,7 +67,7 @@ include_once '_inc/base.php';
                             <div class="cabecalho-info">
 
                                 <div class="icone-info">
-                                    <i class="ti ti-dumbbell"></i>
+                                    <i class="ti ti-activity"></i>
                                 </div>
 
                                 <h2>O que é o ZTraining?</h2>
@@ -77,6 +76,7 @@ include_once '_inc/base.php';
 
                             <div class="conteudo-info">
                                 <p>
+                                    O Ztraining é uma plataforma de criação e gerenciamento de treinos personalizados de musculação. Os exercicios recomendados para a montagem dos treinos estão alinhados de acordo com as caractéristica, dados e objetivo dos alunos (ficha técnica) visando trazer um ambiente seguro, incluso e adaptativo para cada usuário.
                                 </p>
                             </div>
 
@@ -101,7 +101,7 @@ include_once '_inc/base.php';
 
                             <div class="conteudo-info">
                                 <p>
-                                 
+                                   Este sistema foi pensado e projetado com a finalidade de auxiliar praticantes de musculação que não possuem condições financeiras adequadas para pagar um personal-trainer e desejam incluir nas suas rotinas os melhores treinos com exercicios adequados para o seu objetivo dentro do universo da musculação.
                                 </p>
                             </div>
 
@@ -144,20 +144,15 @@ include_once '_inc/base.php';
                             <article class="card-integrante">
 
                                 <div class="foto-integrante">
-                                    <i class="ti ti-user"></i>
-
-                                    <!--
-                                    Substitua o ícone pela foto:
-
-                                    <img src="images/equipe/integrante.jpg"
-                                         alt="Foto do integrante">
-                                    -->
+                        
+                                    <img src="images/equipe/Marcela.jpeg">
+                                  
                                 </div>
 
-                                <h3>Nome:</h3>
+                                <h3> Marcela Ferreira </h3>
 
                                 <span class="funcao-integrante">
-                                   Função:
+                                   Função: Back-End e Banco de Dados
                                 </span>
 
                                 <div class="contribuicao-integrante">
@@ -168,7 +163,8 @@ include_once '_inc/base.php';
                                     </h4>
 
                                     <p>
-                                       Atividades realizadas:
+                                      Marcela foi responsável pela criação, gerenciamento e atualização do banco de dados. Implementou funcionalides do back-end utilizadas dentro do sistema como a verificação de emails, edição da ficha técnica, fluxos de cadastros. Além de participar e colaborar no processo de análise de sistema e da sua documentação. 
+
                                     </p>
 
                                 </div>
@@ -186,20 +182,15 @@ include_once '_inc/base.php';
                             <article class="card-integrante">
 
                                 <div class="foto-integrante">
-                                    <i class="ti ti-user"></i>
-
-                                    <!--
-                                    Substitua o ícone pela foto:
-
-                                    <img src="images/equipe/integrante.jpg"
-                                         alt="Foto do integrante">
-                                    -->
+                                 
+                                    <img src="images/equipe/Ronney.jfif">
+                                    
                                 </div>
 
-                                <h3>Nome:</h3>
+                                <h3> Ronney Louis </h3>
 
                                 <span class="funcao-integrante">
-                                   Função:
+                                   Função: Full-Stack
                                 </span>
 
                                 <div class="contribuicao-integrante">
@@ -210,7 +201,7 @@ include_once '_inc/base.php';
                                     </h4>
 
                                     <p>
-                                       Atividades realizadas:
+                                      Ronney realizou atividades envolvendo o Front-end e Back-End do sistema, implementando funcionalidades no dashboard, definindo fluxos seguidos, realizando a comunicação entre cliente e servidor entre outros. Participou da criação do Banco de Dados e o integrou de forma segura o  atualizando e gerenciando 
                                     </p>
 
                                 </div>
@@ -227,20 +218,17 @@ include_once '_inc/base.php';
                             <article class="card-integrante">
 
                                 <div class="foto-integrante">
-                                    <i class="ti ti-user"></i>
+                                  
 
-                                    <!--
-                                    Substitua o ícone pela foto:
-
-                                    <img src="images/equipe/integrante.jpg"
-                                         alt="Foto do integrante">
-                                    -->
+                                    <img src="images/equipe/Nikolas.jpeg">
+                                    
+                                    
                                 </div>
 
-                                <h3>Nome:</h3>
+                                <h3> Nikolas Cavalca </h3>
 
                                 <span class="funcao-integrante">
-                                   Função:
+                                   Função: Front-End e Banco de Dados
                                 </span>
 
                                 <div class="contribuicao-integrante">
@@ -251,7 +239,7 @@ include_once '_inc/base.php';
                                     </h4>
 
                                     <p>
-                                       Atividades realizadas:
+                                       Nikolas foi o pilar da identidade visual do ZTraining, definindo paletas de cores, tipografia, layouts das páginas. Tudo pensado e projetado para atrair o público-alvo e trazer uma sensação de elegância, modernidade e energia aos alunos. Ofereceu apoio a atividades relacionadas ao banco de dados, corrigindo bugs, sugerindo ideias novas e soluções.
                                     </p>
 
                                 </div>
@@ -268,20 +256,15 @@ include_once '_inc/base.php';
                             <article class="card-integrante">
 
                                 <div class="foto-integrante">
-                                    <i class="ti ti-user"></i>
-
-                                    <!--
-                                    Substitua o ícone pela foto:
-
-                                    <img src="images/equipe/integrante.jpg"
-                                         alt="Foto do integrante">
-                                    -->
+                                
+                                    <img src="images/equipe/Luizao.jpg">
+                                  
                                 </div>
 
-                                <h3>Nome:</h3>
+                                <h3> Luiz Miguel </h3>
 
                                 <span class="funcao-integrante">
-                                   Função:
+                                   Função: Front-End e Análise 
                                 </span>
 
                                 <div class="contribuicao-integrante">
@@ -292,7 +275,7 @@ include_once '_inc/base.php';
                                     </h4>
 
                                     <p>
-                                       Atividades realizadas:
+                                       Luiz Miguel auxiliou na construção das páginas relacionadas ao Front-End, participou efetivamento nos processos de pesquisa de dados confiáveis que foram utilizados visando trazer um ambiente seguro e confiável aos usuário, propôs idéias e sugestões das funcionalidades que são apresentadas dentro do ZTraining
                                     </p>
 
                                 </div>
