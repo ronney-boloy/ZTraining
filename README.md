@@ -54,4 +54,4 @@ para obter os dados dos exercícios usados na montagem dos treinos.
 
 
 **Nikolas do Santos Cavalca** 
-* Git Hub: 
+* Git Hub: https://github.com/NikolasCavalca
